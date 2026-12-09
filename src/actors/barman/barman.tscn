@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://c5gb6h0ft4wmg"]
+
+[ext_resource type="Texture2D" uid="uid://coprlo1v0h66x" path="res://assets/images/tilemap/actors/barman/barista.png" id="1_sf6qd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o6je"]
+atlas = ExtResource("1_sf6qd")
+region = Rect2(0, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1b78"]
+atlas = ExtResource("1_sf6qd")
+region = Rect2(80, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8en7j"]
+atlas = ExtResource("1_sf6qd")
+region = Rect2(160, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_of8nf"]
+atlas = ExtResource("1_sf6qd")
+region = Rect2(240, 0, 80, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ckym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5o6je")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1b78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8en7j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_of8nf")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Barman" type="Node2D" unique_id=1165485742]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1903682918]
+sprite_frames = SubResource("SpriteFrames_5ckym")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.19541368

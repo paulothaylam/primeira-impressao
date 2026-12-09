@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://d3ljo20yc1qm0"]
+
+[ext_resource type="Script" uid="uid://dpdrucw5d3h08" path="res://src/ui/viewer_menu/viewer_menu.gd" id="1_7hag6"]
+[ext_resource type="PackedScene" uid="uid://i723m81aau65" path="res://src/components/viewer_room/viewer_room.tscn" id="1_83etr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rjrx"]
+bg_color = Color(0, 0, 0, 0.56078434)
+
+[node name="InspectMenu" type="CanvasLayer" unique_id=1716370149]
+script = ExtResource("1_7hag6")
+
+[node name="Control" type="Control" parent="." unique_id=1208802827]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=653474244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5rjrx")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control" unique_id=1851084429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = -76.0
+offset_right = 66.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="Control/SubViewportContainer" unique_id=1737211584]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="InspectRoom" parent="Control/SubViewportContainer/SubViewport" unique_id=796651706 instance=ExtResource("1_83etr")]
+unique_name_in_owner = true

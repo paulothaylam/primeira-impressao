@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dywm7oasy8j11"]
+
+[ext_resource type="Theme" uid="uid://yffvp0dbe4wj" path="res://assets/resource/styles/main_style.tres" id="1_vivct"]
+[ext_resource type="Texture2D" uid="uid://dcb61o11yj1h2" path="res://assets/images/ui/box.png" id="2_6ut4k"]
+[ext_resource type="Texture2D" uid="uid://dn3ujuga7elfe" path="res://assets/images/ui/main_menu/play.png" id="3_hhctb"]
+[ext_resource type="Texture2D" uid="uid://cctdgpthy8lwj" path="res://assets/images/ui/main_menu/options.png" id="4_2rik1"]
+[ext_resource type="Texture2D" uid="uid://bcpccl03fw6ag" path="res://assets/images/ui/main_menu/exit.png" id="5_776kc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ckym"]
+texture = ExtResource("2_6ut4k")
+
+[node name="MainMenu" type="Control" unique_id=807246265]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_vivct")
+
+[node name="Panel" type="Panel" parent="." unique_id=527841973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_5ckym")
+
+[node name="Jogar" type="Control" parent="." unique_id=283875164]
+anchors_preset = 0
+offset_left = 55.0
+offset_top = 58.0
+offset_right = 126.0
+offset_bottom = 151.0
+
+[node name="Button" type="Button" parent="Jogar" unique_id=736235338]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Jogar/Button" unique_id=1000364883]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Jogar/Button/MarginContainer" unique_id=1619332271]
+layout_mode = 2
+texture = ExtResource("3_hhctb")
+metadata/_edit_lock_ = true
+
+[node name="Options" type="Control" parent="." unique_id=2079570454]
+anchors_preset = 0
+offset_left = 186.0
+offset_top = 132.0
+offset_right = 257.0
+offset_bottom = 225.0
+
+[node name="Button" type="Button" parent="Options" unique_id=730693572]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Options/Button" unique_id=1066608105]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Options/Button/MarginContainer" unique_id=1724284032]
+layout_mode = 2
+texture = ExtResource("4_2rik1")
+metadata/_edit_lock_ = true
+
+[node name="Exit" type="Control" parent="." unique_id=721310763]
+anchors_preset = 0
+offset_left = 53.0
+offset_top = 201.0
+offset_right = 124.0
+offset_bottom = 294.0
+
+[node name="Button" type="Button" parent="Exit" unique_id=2047707498]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Exit/Button" unique_id=504011026]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Exit/Button/MarginContainer" unique_id=1487220253]
+layout_mode = 2
+texture = ExtResource("5_776kc")
+metadata/_edit_lock_ = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1457887213]
+position = Vector2(-1, -1)
+points = PackedVector2Array(97, 207, 196, 139, 185, 74, 102, 64)
+width = 4.092
+default_color = Color(1, 0.1882353, 0.2, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2

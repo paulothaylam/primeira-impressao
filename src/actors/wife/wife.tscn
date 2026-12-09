@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bjdidf5mpyb7d"]
+
+[ext_resource type="Texture2D" uid="uid://cbd4tohvwv8ue" path="res://assets/images/tilemap/actors/wife/esposa.png" id="1_w5s22"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyhcw"]
+atlas = ExtResource("1_w5s22")
+region = Rect2(0, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4tbl"]
+atlas = ExtResource("1_w5s22")
+region = Rect2(80, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nt05s"]
+atlas = ExtResource("1_w5s22")
+region = Rect2(160, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufd6k"]
+atlas = ExtResource("1_w5s22")
+region = Rect2(240, 0, 80, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ckym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wyhcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4tbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nt05s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufd6k")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Wife" type="Node2D" unique_id=124066084]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1795437329]
+sprite_frames = SubResource("SpriteFrames_5ckym")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.21439396

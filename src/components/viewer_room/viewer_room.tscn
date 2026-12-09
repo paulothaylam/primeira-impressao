@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://i723m81aau65"]
+
+[ext_resource type="Texture2D" uid="uid://c2su064qgsufo" path="res://assets/images/projector_flashlight/circle.png" id="1_q2uqx"]
+[ext_resource type="Script" uid="uid://d1ogwdxfc4v0b" path="res://src/components/viewer_room/viewer_room.gd" id="1_vcvrc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ckym"]
+
+[sub_resource type="Environment" id="Environment_5ckym"]
+background_energy_multiplier = 0.2
+
+[node name="InspectMenu" type="Node3D" unique_id=796651706]
+script = ExtResource("1_vcvrc")
+
+[node name="ModelInspect" type="Node3D" parent="." unique_id=842972733]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelInspect" unique_id=505450650]
+mesh = SubResource("BoxMesh_5ckym")
+
+[node name="Lights" type="Node" parent="." unique_id=357953326]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1045489724]
+transform = Transform3D(0.7952851, 0.3752301, -0.47615546, -0.17347035, 0.89344037, 0.4143338, 0.58088696, -0.24691465, 0.77563107, -1.777536, 1.2931873, 1.9180477)
+light_energy = 0.5
+sky_mode = 1
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1545334588]
+transform = Transform3D(0.7297828, 0.08940406, -0.6778082, 0.16469267, 0.9392287, 0.30120724, 0.6635461, -0.3314459, 0.67070884, -2.2015486, 0.92681456, 1.9898076)
+visible = false
+light_energy = 1.5
+light_projector = ExtResource("1_q2uqx")
+shadow_enabled = true
+spot_range = 4.106509
+spot_angle = 14.158317
+spot_angle_attenuation = 1.7470028
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=361077525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2415428)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1613427805]
+environment = SubResource("Environment_5ckym")

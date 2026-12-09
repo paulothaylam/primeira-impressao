@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://mdu4n02chonp"]
+
+[ext_resource type="PackedScene" uid="uid://droxnbn8bcvxv" path="res://src/actors/detective/player.tscn" id="1_ekdea"]
+[ext_resource type="Script" uid="uid://epcitnxftkp7" path="res://src/components/camera/follow_camera.gd" id="2_vxd5k"]
+[ext_resource type="Texture2D" uid="uid://cib2ptj31lkdy" path="res://assets/images/rooms/room01.png" id="3_1le5j"]
+[ext_resource type="Script" uid="uid://svjpi5t3u2tt" path="res://core/system/zindex_controller.gd" id="3_f64iu"]
+[ext_resource type="PackedScene" uid="uid://c5gb6h0ft4wmg" path="res://src/actors/barman/barman.tscn" id="4_eh7g8"]
+[ext_resource type="PackedScene" uid="uid://k0c6xl1yj3e8" path="res://src/actors/businesss/busness_woman.tscn" id="5_f64iu"]
+[ext_resource type="PackedScene" uid="uid://b2s1lrd5ienjo" path="res://src/actors/secretary/secretrary.tscn" id="6_81s10"]
+[ext_resource type="PackedScene" uid="uid://bjdidf5mpyb7d" path="res://src/actors/wife/wife.tscn" id="7_kalsj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vq0c3"]
+size = Vector2(5.5, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1le5j"]
+size = Vector2(386, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ckym"]
+size = Vector2(386, 20)
+
+[sub_resource type="GDScript" id="GDScript_781i4"]
+resource_name = "Chinesa dialogo"
+script/source = "extends InteractArea
+
+func player_interacted():
+	DialogueManager.show_dialogue_balloon(load(\"uid://chwgol4aqfhm7\"))
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4ltr"]
+size = Vector2(25, 99)
+
+[node name="TestRoom" type="Node2D" unique_id=1783416177]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1667024220 node_paths=PackedStringArray("follow_node")]
+zoom = Vector2(1.7, 1.7)
+limit_left = 0
+limit_top = 0
+limit_right = 382
+limit_bottom = 215
+position_smoothing_enabled = true
+script = ExtResource("2_vxd5k")
+follow_node = NodePath("../Components/Actors/Player")
+
+[node name="Room" type="Node" parent="." unique_id=560267140]
+
+[node name="Room01" type="Sprite2D" parent="Room" unique_id=1053601208]
+texture = ExtResource("3_1le5j")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Room" unique_id=1821623189]
+position = Vector2(48, 114)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=665174807]
+position = Vector2(337, 49)
+shape = SubResource("RectangleShape2D_vq0c3")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=213226999]
+position = Vector2(-50, 47)
+shape = SubResource("RectangleShape2D_vq0c3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1069806787]
+position = Vector2(145, 3)
+shape = SubResource("RectangleShape2D_1le5j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1265721475]
+position = Vector2(144, 93)
+shape = SubResource("RectangleShape2D_5ckym")
+
+[node name="Components" type="Node" parent="." unique_id=395731824 node_paths=PackedStringArray("components_node")]
+script = ExtResource("3_f64iu")
+components_node = NodePath(".")
+
+[node name="Actors" type="Node" parent="Components" unique_id=231234836]
+
+[node name="Barman" parent="Components/Actors" unique_id=1165485742 instance=ExtResource("4_eh7g8")]
+position = Vector2(123, 95)
+
+[node name="BusnessWoman" parent="Components/Actors" unique_id=1611533969 instance=ExtResource("5_f64iu")]
+position = Vector2(176, 100)
+
+[node name="Secretrary" parent="Components/Actors" unique_id=428162727 instance=ExtResource("6_81s10")]
+position = Vector2(311, 98)
+
+[node name="Wife" parent="Components/Actors" unique_id=124066084 instance=ExtResource("7_kalsj")]
+position = Vector2(244, 94)
+
+[node name="Player" parent="Components/Actors" unique_id=431486351 instance=ExtResource("1_ekdea")]
+position = Vector2(48, 114)
+
+[node name="Interation" type="Node" parent="." unique_id=289237871]
+
+[node name="InteractArea" type="Area2D" parent="Interation" unique_id=770545668]
+script = SubResource("GDScript_781i4")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interation/InteractArea" unique_id=624084352]
+position = Vector2(176.5, 104.5)
+shape = SubResource("RectangleShape2D_b4ltr")

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://k0c6xl1yj3e8"]
+
+[ext_resource type="Texture2D" uid="uid://bxbsj5gtimqkn" path="res://assets/images/tilemap/actors/business/empresaria.png" id="1_vypcf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ivx"]
+atlas = ExtResource("1_vypcf")
+region = Rect2(0, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lwm7"]
+atlas = ExtResource("1_vypcf")
+region = Rect2(80, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qxpm"]
+atlas = ExtResource("1_vypcf")
+region = Rect2(160, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ij3x"]
+atlas = ExtResource("1_vypcf")
+region = Rect2(240, 0, 80, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ckym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1ivx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lwm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qxpm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ij3x")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="BusnessWoman" type="Node2D" unique_id=1611533969]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1954052305]
+sprite_frames = SubResource("SpriteFrames_5ckym")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.51465803

@@ -1,0 +1,81 @@
+[gd_resource type="Theme" format=3 uid="uid://yffvp0dbe4wj"]
+
+[ext_resource type="Texture2D" uid="uid://dcb61o11yj1h2" path="res://assets/images/ui/box.png" id="1_2tsfx"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0pue7"]
+load_path = "res://.godot/imported/botao.png-80c217755187eabeb9c333c3d491eac9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p5coa"]
+texture = SubResource("CompressedTexture2D_0pue7")
+texture_margin_left = 7.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(11, 5, 58, 84)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p5coa"]
+load_path = "res://.godot/imported/botao.png-80c217755187eabeb9c333c3d491eac9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_anubd"]
+texture = SubResource("CompressedTexture2D_p5coa")
+texture_margin_left = 7.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(11, 5, 58, 84)
+modulate_color = Color(0.6473576, 0.64735764, 0.6473576, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f8i7l"]
+load_path = "res://.godot/imported/botao.png-80c217755187eabeb9c333c3d491eac9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_allei"]
+texture = SubResource("CompressedTexture2D_f8i7l")
+texture_margin_left = 7.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(11, 5, 58, 84)
+modulate_color = Color(0.6473576, 0.64735764, 0.6473576, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_anubd"]
+load_path = "res://.godot/imported/botao.png-80c217755187eabeb9c333c3d491eac9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f8i7l"]
+texture = SubResource("CompressedTexture2D_anubd")
+texture_margin_left = 7.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 28.0
+region_rect = Rect2(11, 5, 58, 84)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_allei"]
+load_path = "res://.godot/imported/botao.png-80c217755187eabeb9c333c3d491eac9.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s7ay2"]
+texture = SubResource("CompressedTexture2D_allei")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 35.0
+region_rect = Rect2(11, 5, 58, 84)
+modulate_color = Color(0.35421428, 0.35421428, 0.35421428, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f8rv3"]
+texture = ExtResource("1_2tsfx")
+texture_margin_left = 20.0
+texture_margin_top = 17.0
+texture_margin_right = 20.0
+texture_margin_bottom = 17.0
+
+[resource]
+default_font_size = 20
+Button/styles/disabled = SubResource("StyleBoxTexture_p5coa")
+Button/styles/focus = SubResource("StyleBoxTexture_anubd")
+Button/styles/hover = SubResource("StyleBoxTexture_allei")
+Button/styles/normal = SubResource("StyleBoxTexture_f8i7l")
+Button/styles/pressed = SubResource("StyleBoxTexture_s7ay2")
+MarginContainer/constants/margin_bottom = 19
+MarginContainer/constants/margin_left = 30
+MarginContainer/constants/margin_right = 30
+MarginContainer/constants/margin_top = 15
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_f8rv3")
