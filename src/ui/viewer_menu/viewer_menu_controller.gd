@@ -64,6 +64,7 @@ func _on_view_menu_took_photo_out(photo: Texture) -> void:
 	view_menu.visible = true
 	fc_menu.change_photo(photo)
 	polaroid.texture = photo
+	%AudioStreamPlayer.play()
 
 	var tween = create_tween()
 	tween.tween_property(camera_flash, "color:a", 0.0, 0.5).from(1.0)

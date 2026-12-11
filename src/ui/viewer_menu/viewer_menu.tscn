@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://brl6ryvtqv5yv" path="res://src/ui/viewer_menu/camera_menu.gd" id="3_0ngpv"]
 [ext_resource type="Theme" uid="uid://yffvp0dbe4wj" path="res://assets/resource/styles/main_style.tres" id="3_wb8v4"]
 [ext_resource type="Texture2D" uid="uid://bqtpmsqn557bc" path="res://assets/images/ui/camera_menu/camera_button.svg" id="5_rxtmq"]
+[ext_resource type="AudioStream" uid="uid://bbgbehtgiiax8" path="res://assets/audios/foto.mp3" id="6_jjm2f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ckym"]
 bg_color = Color(0, 0, 0, 0.54509807)
@@ -236,6 +237,10 @@ grow_vertical = 2
 focus_behavior_recursive = 1
 mouse_behavior_recursive = 1
 color = Color(1, 1, 1, 0)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1667004231]
+unique_name_in_owner = true
+stream = ExtResource("6_jjm2f")
 
 [connection signal="took_photo_in" from="Control/ViewMenu" to="." method="_on_view_menu_took_photo_in"]
 [connection signal="took_photo_out" from="Control/ViewMenu" to="." method="_on_view_menu_took_photo_out"]

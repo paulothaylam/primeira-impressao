@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_h2jfj"]
 [ext_resource type="PackedScene" uid="uid://cqga3nme6o6nj" path="res://assets/resource/models/items/remedio/remedio.glb" id="2_h2jfj"]
 [ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_ookrl"]
+[ext_resource type="AudioStream" uid="uid://bpd86psrscs60" path="res://assets/audios/remedio.mp3" id="4_huwyh"]
 
 [node name="Remedio" type="Node3D" unique_id=1274837127]
 script = ExtResource("1_h2jfj")
@@ -24,3 +25,6 @@ finger_owner = 9
 [node name="Irmao" parent="Model" unique_id=1996831456 instance=ExtResource("3_ookrl")]
 transform = Transform3D(11.793764, 7.4689817, 7.3911753, 0, -11.1107, 11.227663, 10.50786, -8.383001, -8.295674, 1.9503603, 4.1821733, 0)
 finger_owner = 7
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=993483877]
+stream = ExtResource("4_huwyh")

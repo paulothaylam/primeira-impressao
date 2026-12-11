@@ -526,46 +526,6 @@ character = 5
 [node name="Marker2D" type="Marker2D" parent="Suspeitos/Secretario/Button" unique_id=792556898]
 position = Vector2(36, 7)
 
-[node name="Secretario2" type="Control" parent="Suspeitos" unique_id=2055125060 groups=["suspeitos"]]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Button" type="Button" parent="Suspeitos/Secretario2" unique_id=19421300]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-toggle_mode = true
-button_group = SubResource("ButtonGroup_b01jv")
-icon_alignment = 1
-metadata/_edit_lock_ = true
-
-[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Secretario2/Button" unique_id=311565740]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 25
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Suspeitos/Secretario2/Button/MarginContainer" unique_id=171156154]
-layout_mode = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Portrait" parent="Suspeitos/Secretario2/Button/MarginContainer" unique_id=208946556 instance=ExtResource("4_s524o")]
-layout_mode = 2
-character = 5
-
-[node name="Marker2D" type="Marker2D" parent="Suspeitos/Secretario2/Button" unique_id=1443734290]
-position = Vector2(36, 7)
-
 [node name="Button" type="Button" parent="." unique_id=1276054067]
 unique_name_in_owner = true
 layout_mode = 0
@@ -586,9 +546,12 @@ text = "Suspeita:"
 
 [node name="ArmaTxt" type="Label" parent="." unique_id=1907863854]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = 402.0
 offset_top = 145.0
 offset_right = 490.0
 offset_bottom = 173.0
 text = "Arma:"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

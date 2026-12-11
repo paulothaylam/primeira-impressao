@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cbd5nxr2e7him"]
+
+[sub_resource type="GDScript" id="GDScript_5ckym"]
+resource_name = "result"
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	%RichTextLabel.text = %RichTextLabel.text.replace(\"%rs%\", \"ganhou\" if GlobalData.ganhou else \"perdeu\")
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"ui_cancel\"):
+		GlobalData.change_scene(\"uid://dywm7oasy8j11\")
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nj0jr"]
+bg_color = Color(0.28371936, 0.2837193, 0.2837193, 1)
+
+[node name="Control" type="Control" unique_id=1109188244]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_5ckym")
+
+[node name="Panel" type="Panel" parent="." unique_id=388968111]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nj0jr")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1991283768]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "
+
+
+
+
+[font_size=80]Você %rs%[/font_size]
+
+
+
+
+[b]O que realmente aconteceu[/b]
+A empresária era uma espiã chinesa e antiga amante de Edgar. Ela já havia conseguido informações confidenciais sobre os negócios dele com o governo americano. Edgar descobriu sua identidade e pretendia denunciá-la. Durante a confusão causada pelo secretário, ela envenenou Edgar por meio do copo de água. O frasco é encontrado escondido na gravata dele.
+O sangue na faca não tem relação com a morte. Edgar cortou o dedo acidentalmente ao usar o utensílio durante a festa. Os outros suspeitos escondem problemas pessoais, mas nenhum deles participou do assassinato.
+Edgar também pretendia suspender o financiamento do tratamento de câncer do irmão, sem comunicá-lo. O secretário sabia da decisão. Esse conflito aumenta a suspeita sobre o irmão, embora ele seja inocente."
+horizontal_alignment = 1
+vertical_alignment = 1

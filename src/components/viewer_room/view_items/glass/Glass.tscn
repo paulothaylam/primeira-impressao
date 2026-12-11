@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_6jgor"]
 [ext_resource type="PackedScene" uid="uid://w5d1o0sy5eef" path="res://assets/resource/models/items/copo/copo.glb" id="2_t65ud"]
 [ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_t31nm"]
+[ext_resource type="AudioStream" uid="uid://b7hccxx6h53di" path="res://assets/audios/garrafacopo.mp3.mp3" id="4_t31nm"]
 
 [node name="Glass" type="Node3D" unique_id=666769123]
 script = ExtResource("1_6jgor")
@@ -30,3 +31,6 @@ finger_owner = 2
 [node name="Edgar" parent="Node3D" unique_id=1483813144 instance=ExtResource("3_t31nm")]
 transform = Transform3D(7.905, 0, 0, 0, 1.7513405, -7.708556, 0, 7.708556, 1.7513405, -0.29748347, 1.187636, 0.7338237)
 finger_owner = 9
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1661156084]
+stream = ExtResource("4_t31nm")

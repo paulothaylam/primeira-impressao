@@ -1,7 +1,7 @@
 extends Node3D
 
-const SPEED_INSPECT := 100
-
+const SPEED_INSPECT := 0.01
+	
 @onready var inspect_model:Node3D = $ModelInspect
 @onready var camera = $Camera3D
 
@@ -50,9 +50,11 @@ func _input(event: InputEvent) -> void:
 					var val:int = 1 if event.button_index != MOUSE_BUTTON_WHEEL_DOWN else -1
 					zoom = clampf(zoom + (0.1 * val), 0.1, 2.0)
 				MOUSE_BUTTON_LEFT: click_mouse = event.pressed; 
+				
 		elif event is InputEventMouseMotion:
 			_timer_motion = 0
-			motion_speed = event.screen_velocity
+			motion_speed = event.relative
+			
 		
 	#if event.is_action_pressed("act_1"):
 		#camera_mode = !camera_mode
@@ -82,6 +84,6 @@ func _inspect_process(delta:float) -> void:
 	if !click_mouse: return
 		
 	var spd:Vector2 = motion_speed * SPEED_INSPECT
-
+#
 	inspect_model.rotate_x(spd.y)
 	inspect_model.rotate_y(spd.x)

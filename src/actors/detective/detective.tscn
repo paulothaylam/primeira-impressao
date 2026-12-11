@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cjkdw7w80ihwg" path="res://src/actors/detective/player.gd" id="1_tps1c"]
 [ext_resource type="Texture2D" uid="uid://pl7uhi4udxlp" path="res://assets/images/tilemap/actors/player/idle.png" id="2_4nenp"]
 [ext_resource type="Texture2D" uid="uid://j3ssa73nqxe4" path="res://assets/images/tilemap/actors/player/walk.png" id="3_781i4"]
+[ext_resource type="AudioStream" uid="uid://b277qc8lp40yn" path="res://assets/audios/passos.mp3" id="4_lfk40"]
 
 [sub_resource type="Animation" id="Animation_781i4"]
 length = 0.001
@@ -218,6 +219,10 @@ grow_vertical = 2
 bbcode_enabled = true
 text = "[wave]Press E[wave]"
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1543475779]
+unique_name_in_owner = true
+stream = ExtResource("4_lfk40")
 
 [connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]
 [connection signal="area_exited" from="Area" to="." method="_on_area_area_exited"]

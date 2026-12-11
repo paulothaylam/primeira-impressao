@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://d3ylmvadf0vmi" path="res://assets/resource/shaders/crt_vhs.gdshader" id="1_fhiw2"]
 [ext_resource type="Script" uid="uid://d3fy7okdurqwr" path="res://src/components/camera/open_inventory.gd" id="1_nm75c"]
+[ext_resource type="AudioStream" uid="uid://bkvr232ichg0l" path="res://assets/resource/musica.mp3" id="3_bpedp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f64iu"]
 shader = ExtResource("1_fhiw2")
@@ -54,3 +55,8 @@ grow_vertical = 2
 focus_behavior_recursive = 1
 mouse_behavior_recursive = 1
 texture = SubResource("GradientTexture2D_5ckym")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1989298880]
+stream = ExtResource("3_bpedp")
+autoplay = true
+parameters/looping = true

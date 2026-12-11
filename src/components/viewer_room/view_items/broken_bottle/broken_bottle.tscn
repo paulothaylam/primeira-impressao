@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_j3ryp"]
 [ext_resource type="PackedScene" uid="uid://36fssp2fb1j1" path="res://assets/resource/models/items/garrafa_quebrada/garrafaquebrada.glb" id="2_ot2pu"]
 [ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_ot2pu"]
+[ext_resource type="AudioStream" uid="uid://b7hccxx6h53di" path="res://assets/audios/garrafacopo.mp3.mp3" id="4_5avwf"]
 
 [node name="BrokenBottle" type="Node3D" unique_id=496629720]
 script = ExtResource("1_j3ryp")
@@ -21,3 +22,6 @@ finger_owner = 5
 
 [node name="garrafaquebrada" parent="Model" unique_id=1153428243 instance=ExtResource("2_ot2pu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.309308, -3.673251)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=749634003]
+stream = ExtResource("4_5avwf")

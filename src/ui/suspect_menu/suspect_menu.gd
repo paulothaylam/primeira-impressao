@@ -45,10 +45,9 @@ func _ready() -> void:
 					for mark in marker.get_children():
 						mark.queue_free()
 					if to_on:
-						var id = button.get_parent().get_children().find(button)
-						#if GlobalData.ph;oto_list.has(id):
-							#arma = GlobalData.photo_list[id].resource_name
-						
+						var img = button.find_children('*', "TextureRect", true)[0]
+						if img is TextureRect and  img.texture:
+							arma = img.texture.resource_name
 						if marker is Marker2D and rope_up:
 							var rope = RopeHandle.new()
 							rope.name = sus.name
@@ -77,3 +76,11 @@ func _process(_delta:float) -> void:
 				pola.texture = photo
 			i += 1
 	#old_pl = len(GlobalData.photo_list)
+
+
+func _on_button_pressed() -> void:
+	#print(arma)
+	if suspeita == 'Empresaria' and arma == 'Tie':
+		GlobalData.ganhou 	= true
+	visible = false	
+	GlobalData.change_scene("uid://cbd5nxr2e7him")

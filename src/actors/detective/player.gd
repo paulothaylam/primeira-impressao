@@ -35,6 +35,12 @@ func _process(delta: float) -> void:
 		return area is InteractArea and area.needs_enter
 	)
 	warn_act.visible = can_act
+	
+	#if input_dir.x != 0 and input_dir.y != 0:
+		#if !%AudioStreamPlayer.playing:
+			#%AudioStreamPlayer.play()
+	#else:
+		#%AudioStreamPlayer.stop()
 
 func _animation_process():
 	if input_dir == Vector2.ZERO:

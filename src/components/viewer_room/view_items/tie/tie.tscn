@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_efxcn"]
 [ext_resource type="PackedScene" uid="uid://dyjc8sb6qbrcb" path="res://assets/resource/models/items/gravata/gravata.glb" id="2_m26n0"]
 [ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_35lih"]
+[ext_resource type="AudioStream" uid="uid://bq7t5kox4yskd" path="res://assets/audios/gravata .mp3.mp3" id="4_d8mpo"]
 
 [node name="Tie" type="Node3D" unique_id=457104890]
 script = ExtResource("1_efxcn")
@@ -18,3 +19,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.42
 [node name="Empres" parent="Model" unique_id=368097827 instance=ExtResource("3_35lih")]
 transform = Transform3D(4.384, 0, 0, 0, -2.8819323, 3.3036222, 0, -3.3036222, -2.8819323, 1.4877515, 0.60485804, 1.7685853)
 finger_owner = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1629820991]
+stream = ExtResource("4_d8mpo")

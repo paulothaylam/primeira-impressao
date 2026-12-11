@@ -16,7 +16,7 @@ enum CHARACTERS {
 }
 
 const MAX_PHOTO = 5
-
+var ganhou:bool = false
 var in_cutsene:bool = false
 var photo_list:Array[Texture] = []
 var last_room_path:String;

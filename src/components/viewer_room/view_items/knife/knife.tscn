@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_8ivux"]
 [ext_resource type="PackedScene" uid="uid://456hgr6r7u2d" path="res://assets/resource/models/items/faca/faca.glb" id="2_spnf6"]
 [ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_fvkt5"]
+[ext_resource type="AudioStream" uid="uid://cr8shbldxus1a" path="res://assets/audios/faca .mp3.mp3" id="4_ssbr3"]
 
 [node name="Knife" type="Node3D" unique_id=197966633]
 script = ExtResource("1_8ivux")
@@ -21,3 +22,6 @@ finger_owner = 8
 [node name="Edga" parent="." unique_id=2116984282 instance=ExtResource("3_fvkt5")]
 transform = Transform3D(2.32, 0, 0, 0, -0.23445064, 2.3081234, 0, -2.3081234, -0.23445064, -0.27409777, 1.2000271, 0.01860544)
 finger_owner = 9
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=545667808]
+stream = ExtResource("4_ssbr3")
