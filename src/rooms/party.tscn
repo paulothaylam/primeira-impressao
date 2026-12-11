@@ -38,6 +38,32 @@ size = Vector2(104, 70)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cnxkm"]
 size = Vector2(15.5, 109.5)
 
+[sub_resource type="GDScript" id="GDScript_pfmfe"]
+resource_name = "Diabrohter"
+script/source = "extends InteractArea
+
+func player_interacted():
+	super()
+	DialogueManager.show_dialogue_balloon(load(\"uid://b7j6n56pfipmm\"),
+		\"after\" if interact_times > 1 else \"start\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kkxn1"]
+size = Vector2(34, 49)
+
+[sub_resource type="GDScript" id="GDScript_q1olh"]
+resource_name = "Dialogu"
+script/source = "extends InteractArea
+
+func player_interacted():
+	super()
+	DialogueManager.show_dialogue_balloon(load(\"uid://5wfu6tr26sv0\"),
+		\"after\" if interact_times > 1 else \"start\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfmfe"]
+size = Vector2(20, 67)
+
 [sub_resource type="GDScript" id="GDScript_hcar5"]
 resource_name = "LeftDoor"
 script/source = "extends InteractArea
@@ -84,6 +110,17 @@ func player_interacted():
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cf788"]
 size = Vector2(48.5, 42)
+
+[sub_resource type="GDScript" id="GDScript_b0rk7"]
+resource_name = "verRemedio"
+script/source = "extends InteractArea
+
+func player_interacted():
+	ViewerManager.show_viewer_menu(load(\"uid://b8rniuqw468un\"))
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q1olh"]
+size = Vector2(49, 25)
 
 [node name="Party" type="Node2D" unique_id=1942550309 node_paths=PackedStringArray("components_node", "player")]
 script = SubResource("GDScript_pr7b8")
@@ -148,11 +185,27 @@ shape = SubResource("RectangleShape2D_cnxkm")
 [node name="Brother" parent="Components/Actors" unique_id=138486596 instance=ExtResource("8_xmj0e")]
 position = Vector2(95, 84)
 
+[node name="DIa" type="Area2D" parent="Components/Actors/Brother" unique_id=2072645402]
+script = SubResource("GDScript_pfmfe")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/Actors/Brother/DIa" unique_id=749946337]
+position = Vector2(-1, -8.5)
+shape = SubResource("RectangleShape2D_kkxn1")
+
 [node name="Body" parent="Components/Actors" unique_id=123578850 instance=ExtResource("6_0s5br")]
 position = Vector2(164, 119)
 
 [node name="BusnessWoman" parent="Components/Actors" unique_id=1611533969 instance=ExtResource("5_qssrn")]
 position = Vector2(282, 102)
+
+[node name="InteractArea" type="Area2D" parent="Components/Actors/BusnessWoman" unique_id=1352967077]
+script = SubResource("GDScript_q1olh")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/Actors/BusnessWoman/InteractArea" unique_id=326601007]
+position = Vector2(0, -9.5)
+shape = SubResource("RectangleShape2D_pfmfe")
 
 [node name="Player" parent="Components/Actors" unique_id=431486351 instance=ExtResource("4_0s5br")]
 position = Vector2(49, 122)
@@ -190,6 +243,14 @@ metadata/_custom_type_script = "uid://dxltgcv6ig42m"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/VerGravata" unique_id=328593187]
 position = Vector2(161.75, 126)
 shape = SubResource("RectangleShape2D_cf788")
+
+[node name="VerRemedio" type="Area2D" parent="Interactions" unique_id=1645203602]
+script = SubResource("GDScript_b0rk7")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/VerRemedio" unique_id=504653829]
+position = Vector2(34.5, 89.5)
+shape = SubResource("RectangleShape2D_q1olh")
 
 [node name="StartPos" type="Node" parent="." unique_id=1829784189]
 

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://vx16uqo3wqo5"
+path="res://.godot/imported/bargirl.dialogue-9351596b16f5fcb246bdd6ca2a024137.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/bargirl.dialogue"
+dest_files=["res://.godot/imported/bargirl.dialogue-9351596b16f5fcb246bdd6ca2a024137.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,22 @@
+~ start
+DETECTIVE: Qual era sua relação com Edgar Huang?
+BUSINESS: Éramos parceiros comerciais. Um relacionamento exclusivamente profissional.
+DETECTIVE: Sobre o que conversaram esta noite?
+BUSINESS: Contratos. Edgar estava prestes a concluir um negócio bastante lucrativo.
+DETECTIVE: Que tipo de negócio?
+BUSINESS: Contratos industriais ligados ao governo americano. Pesquisas, tecnologias e informações de grande valor estratégico.
+DETECTIVE: Ele confiava essas informações à senhora?
+BUSINESS: Apenas aquilo que era imprescindível para nossos negócios.
+DETECTIVE: Onde estava durante a discussão?
+BUSINESS: Afastei-me da mesa quando aquele homem começou a gritar. Não voltei a me aproximar de Edgar. Nunca toquei no copo dele nem em seus pertences pessoais esta noite.
+DETECTIVE: Suspeita de alguém?
+BUSINESS: Talvez devesse conversar com a esposa. Ela estava muito interessada na fortuna que Edgar receberia.
+DETECTIVE: Por qual motivo?
+BUSINESS: Ouvi dizer que pretendia abandoná-lo assim que tivesse garantido sua parte do dinheiro.
+DETECTIVE: Mais alguma coisa?
+BUSINESS: Não, detetive. Espero que não se deixe levar pelas primeiras [b]impressões[/b].
+=> END
+
+~ after
+BUSINESS: Tenho a [b]impressão[/b] de que nossa conversa terminou.
+=> END

@@ -2,13 +2,19 @@
 
 [ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_efxcn"]
 [ext_resource type="PackedScene" uid="uid://dyjc8sb6qbrcb" path="res://assets/resource/models/items/gravata/gravata.glb" id="2_m26n0"]
+[ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_35lih"]
 
 [node name="Tie" type="Node3D" unique_id=457104890]
 script = ExtResource("1_efxcn")
+zoom = 2.6
 metadata/_custom_type_script = "uid://bqfgqyr31uyjx"
 
 [node name="Model" type="Node3D" parent="." unique_id=447116543]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.15877962, -0.022277951, 0)
 
 [node name="gravata" parent="Model" unique_id=1960723291 instance=ExtResource("2_m26n0")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4244635, -6.409506, 0.06218815)
+
+[node name="Empres" parent="Model" unique_id=368097827 instance=ExtResource("3_35lih")]
+transform = Transform3D(4.384, 0, 0, 0, -2.8819323, 3.3036222, 0, -3.3036222, -2.8819323, 1.4877515, 0.60485804, 1.7685853)
+finger_owner = 3

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bahinfx783jil"
+path="res://.godot/imported/cook.dialogue-6b0dc312b63adc93ced1a1ee7047b138.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/cook.dialogue"
+dest_files=["res://.godot/imported/cook.dialogue-6b0dc312b63adc93ced1a1ee7047b138.tres"]
+
+[params]
+
+defaults=true

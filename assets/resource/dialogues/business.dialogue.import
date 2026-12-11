@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://5wfu6tr26sv0"
+path="res://.godot/imported/business.dialogue-eac20617acf300044c493c7fa4201dd1.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/business.dialogue"
+dest_files=["res://.godot/imported/business.dialogue-eac20617acf300044c493c7fa4201dd1.tres"]
+
+[params]
+
+defaults=true

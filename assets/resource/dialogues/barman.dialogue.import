@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ch6im0631mxau"
+path="res://.godot/imported/barman.dialogue-fe14c5218cd5e27d715b5da6220b748e.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/barman.dialogue"
+dest_files=["res://.godot/imported/barman.dialogue-fe14c5218cd5e27d715b5da6220b748e.tres"]
+
+[params]
+
+defaults=true

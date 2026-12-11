@@ -27,6 +27,7 @@ func _input(event: InputEvent) -> void:
 		for area in interact_area:
 			if area is InteractArea and area.needs_enter:
 				area.player_interacted()
+				break
 				
 
 func _process(delta: float) -> void:

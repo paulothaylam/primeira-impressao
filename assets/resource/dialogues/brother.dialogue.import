@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b7j6n56pfipmm"
+path="res://.godot/imported/brother.dialogue-797084594ae13c3cbcf439c63b501ba4.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/brother.dialogue"
+dest_files=["res://.godot/imported/brother.dialogue-797084594ae13c3cbcf439c63b501ba4.tres"]
+
+[params]
+
+defaults=true

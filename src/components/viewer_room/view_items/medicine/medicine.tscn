@@ -8,19 +8,19 @@
 script = ExtResource("1_h2jfj")
 
 [node name="Model" type="Node3D" parent="." unique_id=1583665643]
-transform = Transform3D(0.431, 0, 0, 0, 0.431, 0, 0, 0, 0.431, 0, 0, 0)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
 [node name="remedio" parent="Model" unique_id=1795909594 instance=ExtResource("2_h2jfj")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.29885983, -3.8965847, 7.9601774)
 
-[node name="Garco" parent="." unique_id=368097827 instance=ExtResource("3_ookrl")]
-transform = Transform3D(3.1649463, -6.0273213, -0.058111995, 5.901432, 3.0851948, 1.4154629, -1.2268159, -0.708403, 6.6589756, 0.9707502, 0.59597415, 0)
+[node name="Garco" parent="Model" unique_id=368097827 instance=ExtResource("3_ookrl")]
+transform = Transform3D(7.343263, -13.984505, -0.13483062, 13.692418, 7.1582246, 3.2841365, -2.8464408, -1.6436265, 15.45006, 2.2523208, 1.3827707, 0)
 finger_owner = 2
 
-[node name="Edga" parent="." unique_id=1710093145 instance=ExtResource("3_ookrl")]
-transform = Transform3D(3.1958804, -6.0111494, -0.036001924, 3.6560938, 1.9113597, 5.415584, -4.771602, -2.5615726, 4.125412, 0.85293615, 0.8461334, -0.71265924)
+[node name="Edga" parent="Model" unique_id=1710093145 instance=ExtResource("3_ookrl")]
+transform = Transform3D(7.4150357, -13.946982, -0.08353115, 8.482817, 4.434709, 12.565161, -11.071003, -5.943324, 9.571722, 1.9789702, 1.9631866, -1.6535017)
 finger_owner = 9
 
-[node name="Irmao" parent="." unique_id=1996831456 instance=ExtResource("3_ookrl")]
-transform = Transform3D(5.0831122, 3.219131, 3.1855965, 0, -4.7887115, 4.839123, 4.5288877, -3.6130736, -3.5754354, 0.84060526, 1.8025167, 0)
+[node name="Irmao" parent="Model" unique_id=1996831456 instance=ExtResource("3_ookrl")]
+transform = Transform3D(11.793764, 7.4689817, 7.3911753, 0, -11.1107, 11.227663, 10.50786, -8.383001, -8.295674, 1.9503603, 4.1821733, 0)
 finger_owner = 7

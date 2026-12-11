@@ -1,0 +1,18 @@
+~ start
+DETECTIVE: Boa noite. Poderia me contar o que aconteceu?
+BARMAN: A noite estava tranquila. Tive a [b]impressão[/b] de que aquele secretário já havia bebido demais.
+DETECTIVE: Foi ele quem quebrou a garrafa?
+BARMAN: Foi. Começou a discutir, perdeu a cabeça e quebrou uma das garrafas. Todo mundo ficou olhando.
+DETECTIVE: Você parece preocupado com essas bebidas.
+BARMAN: Sou responsável pelo bar. Nunca levaria nenhuma delas daqui.
+DETECTIVE: Conhece bem as funcionárias?
+BARMAN: As duas irmãs? A garçonete e a cozinheira. Não espalhe isso. A administração não permite parentes trabalhando juntos.
+DETECTIVE: Onde estava Edgar durante a confusão?
+BARMAN: Perto de uma das mesas. A empresária estava ao lado dele quando começou o escândalo.
+DETECTIVE: Viu mais alguma coisa?
+BARMAN: Não. Quando percebi, o homem já estava caído no chão.
+=> END
+
+~ after
+BARMAN: Já falei tudo que sabia, senhor.
+=> END

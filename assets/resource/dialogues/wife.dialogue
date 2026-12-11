@@ -1,0 +1,20 @@
+~ start
+DETECTIVE: Meus sentimentos pela sua perda, senhora Huang.
+WIFE: Obrigada, detetive. Ainda estou tentando compreender o que aconteceu.
+DETECTIVE: Quando esteve com seu marido pela última vez?
+WIFE: Antes da confraternização. Ajeitei sua gravata. Edgar sempre gostou de causar uma boa [b]impressão[/b].
+DETECTIVE: Como estava o relacionamento de vocês?
+WIFE: Éramos um casal feliz. Pelo menos essa era a [b]impressão[/b] de todos que nos conheciam.
+DETECTIVE: E o secretário?
+WIFE: Apenas um funcionário de Edgar. Não sei por que estava tão alterado.
+DETECTIVE: Seu marido parecia preocupado?
+WIFE: Sim. Ultimamente estava desconfiado de uma de suas parceiras comerciais.
+DETECTIVE: A empresária?
+WIFE: Exatamente. Ouvi Edgar dizer que ela havia conseguido informações que jamais deveria possuir. Ele pretendia comunicar isso às autoridades.
+DETECTIVE: Sabe que informações eram essas?
+WIFE: Edgar nunca discutia seus negócios comigo. Talvez devesse perguntar a ela.
+=> END
+
+~ after
+WIFE: Acredito que já tenha causado uma boa [b]impressão[/b]. Agora, deixe-me sozinha.
+=> END

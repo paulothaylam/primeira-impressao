@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://kythgwtrc7rs"
+path="res://.godot/imported/wife.dialogue-e33cd383b3028eb40f2cfa2d13a3948a.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/wife.dialogue"
+dest_files=["res://.godot/imported/wife.dialogue-e33cd383b3028eb40f2cfa2d13a3948a.tres"]
+
+[params]
+
+defaults=true

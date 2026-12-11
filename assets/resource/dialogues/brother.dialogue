@@ -1,0 +1,24 @@
+~ start
+DETECTIVE: Lamento pela morte de seu irmão.
+BROTHER: Obrigado. Ainda tenho a [b]impressão[/b] de que ele vai entrar por aquela porta.
+DETECTIVE: Esteve com Edgar antes de sua morte?
+BROTHER: Sim. Entreguei seu medicamento habitual e um copo de água. Ele havia me pedido.
+DETECTIVE: Ele tinha algum problema de saúde?
+BROTHER: Nada que explicasse o que aconteceu esta noite.
+DETECTIVE: E o senhor? Está bem?
+BROTHER: Estou perfeitamente saudável. Não precisa se preocupar comigo.
+DETECTIVE: Edgar tinha algum inimigo?
+BROTHER: Não sei se chamaria de inimiga, mas havia aquela empresária.
+DETECTIVE: O que havia entre eles?
+BROTHER: Eram amantes. Edgar me contou há algum tempo.
+DETECTIVE: O relacionamento continuava?
+BROTHER: Acho que não. Tive a [b]impressão[/b] de que ele havia descoberto alguma coisa sobre ela. Estava furioso.
+DETECTIVE: Sabe o que descobriu?
+BROTHER: Mencionou contatos clandestinos na China e informações confidenciais da empresa. Disse que ela repassava informações sem autorização. Não quis me contar mais.
+DETECTIVE: Entendo.
+BROTHER: Gostaria de ter conversado mais com ele. Agora é tarde demais.
+=> END
+
+~ after
+BROTHER: Por favor, preciso de um momento sozinho.
+=> END

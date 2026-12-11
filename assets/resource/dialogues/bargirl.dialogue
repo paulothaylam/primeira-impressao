@@ -1,0 +1,20 @@
+~ start
+DETECTIVE: Foi você quem tentou socorrer Edgar?
+BARGIRL: Sim, senhor. Ele caiu de repente. Tive a [b]impressão[/b] de que ainda podia ajudá-lo.
+DETECTIVE: Viu alguém fazer alguma coisa contra ele?
+BARGIRL: Não. Só percebi quando ele já estava passando mal.
+DETECTIVE: Tocou em algum de seus pertences?
+BARGIRL: No copo e no frasco de medicamento. Tentei oferecer água e entender o que estava acontecendo, mas não sabia como ajudá-lo.
+DETECTIVE: Conhece bem os outros funcionários?
+BARGIRL: Apenas do trabalho. Não tenho parentes trabalhando aqui.
+DETECTIVE: Notou algum comportamento estranho durante a noite?
+BARGIRL: O barista estava escondendo algumas garrafas antes da festa.
+DETECTIVE: Escondendo?
+BARGIRL: Sim. Já o vi levando bebidas do hotel embora em outras ocasiões. Acho que pretendia fazer isso novamente.
+DETECTIVE: Por que não denunciou?
+BARGIRL: Não quero causar problemas. É imprescindível que eu mantenha meu emprego.
+=> END
+
+~ after
+BARGIRL: Desculpe, senhor. Não tenho mais nada para contar.
+=> END

@@ -1,4 +1,10 @@
-extends Control
+extends Node
+
+@onready var flashlight = %Flashlight
+
+func _process(delta: float) -> void:
+	var mouse:Vector2 = get_viewport().get_mouse_position()
+	flashlight.global_position = lerp(flashlight.global_position, mouse, 0.5)
 
 
 func _on_play_pressed() -> void:

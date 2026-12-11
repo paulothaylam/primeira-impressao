@@ -1,0 +1,22 @@
+~ start
+DETECTIVE: Onde estava durante a confusão?
+COOK: Cuidando dos alimentos. É imprescindível manter a ordem na cozinha, mesmo com aquele escândalo.
+DETECTIVE: Reconhece a faca utilizada durante a confraternização?
+COOK: Naturalmente. É um dos meus utensílios.
+DETECTIVE: Há vestígios de sangue nela.
+COOK: O senhor Huang pediu a faca emprestada e acabou cortando o próprio dedo. Eu estava presente.
+DETECTIVE: Percebeu alguma discussão antes disso?
+COOK: Ouvi o secretário conversando com a esposa de Edgar.
+DETECTIVE: Sobre o quê?
+COOK: Ele queria que ela abandonasse o marido. Ela disse que não poderia fazer isso antes de receber o dinheiro.
+DETECTIVE: Eles mantinham um relacionamento?
+COOK: Tive a [b]impressão[/b] de que eram mais do que simples colegas.
+DETECTIVE: E a garçonete? Parece se preocupar bastante com ela.
+COOK: É uma boa funcionária. Não temos nenhuma relação fora do trabalho.
+DETECTIVE: Mais alguma coisa?
+COOK: Apenas encontre quem fez isso. Já tivemos problemas suficientes por uma noite.
+=> END
+
+~ after
+COOK: Já respondi às suas perguntas. Tenho trabalho a fazer.
+=> END

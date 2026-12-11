@@ -30,6 +30,34 @@ height = 350.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fyxn2"]
 size = Vector2(11.5, 114)
 
+[sub_resource type="GDScript" id="GDScript_pfmfe"]
+resource_name = "verCook"
+script/source = "extends InteractArea
+
+
+func player_interacted():
+	super()
+	DialogueManager.show_dialogue_balloon(load(\"uid://bahinfx783jil\"),
+		\"after\" if interact_times > 1 else \"start\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kkxn1"]
+size = Vector2(20, 58)
+
+[sub_resource type="GDScript" id="GDScript_5ckym"]
+resource_name = "bargirl"
+script/source = "extends InteractArea
+
+
+func player_interacted():
+	super()
+	DialogueManager.show_dialogue_balloon(load(\"uid://vx16uqo3wqo5\"),
+		\"after\" if interact_times > 1 else \"start\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cf788"]
+size = Vector2(20, 60)
+
 [sub_resource type="GDScript" id="GDScript_q46vt"]
 resource_name = "LeftDoor"
 script/source = "extends InteractArea
@@ -112,8 +140,24 @@ position = Vector2(49, 122)
 [node name="Cook" parent="Components/Actors" unique_id=774223920 instance=ExtResource("5_vn3sd")]
 position = Vector2(262, 96)
 
+[node name="InteractArea" type="Area2D" parent="Components/Actors/Cook" unique_id=1462783475]
+script = SubResource("GDScript_pfmfe")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/Actors/Cook/InteractArea" unique_id=752364637]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_kkxn1")
+
 [node name="Bargirl" parent="Components/Actors" unique_id=1895883273 instance=ExtResource("6_o8xyd")]
 position = Vector2(90, 93)
+
+[node name="InteractArea" type="Area2D" parent="Components/Actors/Bargirl" unique_id=585095480]
+script = SubResource("GDScript_5ckym")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/Actors/Bargirl/InteractArea" unique_id=778864219]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_cf788")
 
 [node name="Interact" type="Node" parent="." unique_id=1738799043]
 
