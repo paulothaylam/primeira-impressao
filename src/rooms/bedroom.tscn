@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b2yln1x1ij472"]
+
+[ext_resource type="Script" uid="uid://ctyuyinrtji2k" path="res://core/system/base_room.gd" id="1_bwju0"]
+[ext_resource type="Script" uid="uid://epcitnxftkp7" path="res://src/components/camera/follow_camera.gd" id="2_v8pgq"]
+[ext_resource type="Texture2D" uid="uid://cq48wlcjenubc" path="res://assets/images/rooms/area_corredor.png" id="3_soj18"]
+[ext_resource type="PackedScene" uid="uid://droxnbn8bcvxv" path="res://src/actors/detective/detective.tscn" id="4_aw1o2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ckym"]
+size = Vector2(395.5, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_woy0j"]
+size = Vector2(21, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ww042"]
+size = Vector2(21, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5n11h"]
+size = Vector2(395.5, 30)
+
+[sub_resource type="GDScript" id="GDScript_nj0jr"]
+resource_name = "LeftDoor"
+script/source = "extends InteractArea
+
+
+func player_interacted():
+	GlobalData.change_scene(\"uid://xndww0a6ft2j\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h2fp"]
+size = Vector2(20, 118)
+
+[node name="Bedroom" type="Node2D" unique_id=2033705182 node_paths=PackedStringArray("components_node", "player")]
+script = ExtResource("1_bwju0")
+components_node = NodePath("Components")
+player = NodePath("Components/Actors/Player")
+metadata/_custom_type_script = "uid://ctyuyinrtji2k"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1448174179]
+zoom = Vector2(1.7, 1.7)
+limit_left = 0
+limit_top = 0
+limit_right = 382
+limit_bottom = 215
+position_smoothing_enabled = true
+script = ExtResource("2_v8pgq")
+
+[node name="Room" type="Node" parent="." unique_id=194936164]
+
+[node name="AreaCorredor" type="Sprite2D" parent="Room" unique_id=1445249722]
+texture = ExtResource("3_soj18")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Room" unique_id=1224089664]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1376288053]
+position = Vector2(196.25, 207)
+shape = SubResource("RectangleShape2D_5ckym")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=157911718]
+position = Vector2(-5, 158)
+shape = SubResource("RectangleShape2D_woy0j")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1453964950]
+position = Vector2(381, 155)
+shape = SubResource("RectangleShape2D_ww042")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1939664356]
+position = Vector2(190, 109)
+shape = SubResource("RectangleShape2D_5n11h")
+
+[node name="Components" type="Node" parent="." unique_id=1129987386]
+
+[node name="Actors" type="Node" parent="Components" unique_id=462192834]
+
+[node name="Player" parent="Components/Actors" unique_id=431486351 instance=ExtResource("4_aw1o2")]
+position = Vector2(49, 122)
+
+[node name="Interact" type="Node" parent="." unique_id=594162811]
+
+[node name="LeftDoor" type="Area2D" parent="Interact" unique_id=41965770]
+script = SubResource("GDScript_nj0jr")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact/LeftDoor" unique_id=2079104083]
+position = Vector2(10, 155)
+shape = SubResource("RectangleShape2D_5h2fp")

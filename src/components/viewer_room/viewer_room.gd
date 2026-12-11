@@ -26,6 +26,7 @@ func change_item(item:ViewModel):
 	camera_mode = false
 	inspect_model.remove_child(inspect_model.get_child(0))
 	inspect_model.add_child(item)
+	max_zoom = item.zoom
 	inspect_model.rotation_degrees = Vector3.ZERO
 	inspect_model.position.z = 0
 	

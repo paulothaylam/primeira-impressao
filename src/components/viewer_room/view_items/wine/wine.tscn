@@ -13,6 +13,7 @@ transform = Transform3D(-2.6226832e-09, 0, -0.06, 0, 0.06, 0, 0.06, 0, -2.622683
 [node name="vinho" parent="Model" unique_id=1262290926 instance=ExtResource("2_1004u")]
 transform = Transform3D(2, 0, -7.1054274e-15, 0, 2, 0, 7.1054274e-15, 0, 2, -0.23937154, -14.229895, 0.21394618)
 
-[node name="DigitalBargirl" parent="." unique_id=368097827 instance=ExtResource("3_l6wca")]
-transform = Transform3D(-2.4941718e-07, 0, -5.706, 0, 5.706, 0, 5.706, 0, -2.4941718e-07, -0.04752031, 0.51797473, 0.18261784)
+[node name="DigitalBargirl" parent="Model" unique_id=368097827 instance=ExtResource("3_l6wca")]
+transform = Transform3D(95.100006, 0, -4.5474735e-13, 0, 95.100006, 0, 4.5474735e-13, 0, 95.100006, 3.0436308, 13.528779, 0.7920051)
+finger_alpha = 0.01
 finger_owner = 2

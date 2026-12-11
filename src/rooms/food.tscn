@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://xndww0a6ft2j"]
+
+[ext_resource type="Script" uid="uid://epcitnxftkp7" path="res://src/components/camera/follow_camera.gd" id="2_imk8t"]
+[ext_resource type="Texture2D" uid="uid://dl4gqmpv13j3o" path="res://assets/images/rooms/area_alimento.png" id="3_ub1bo"]
+[ext_resource type="PackedScene" uid="uid://droxnbn8bcvxv" path="res://src/actors/detective/detective.tscn" id="4_vn3sd"]
+[ext_resource type="PackedScene" uid="uid://38u3wfforrbw" path="res://src/actors/cook/cook.tscn" id="5_vn3sd"]
+[ext_resource type="PackedScene" uid="uid://7l4gd5d6n4fc" path="res://src/actors/bargirl/bargirl.tscn" id="6_o8xyd"]
+
+[sub_resource type="GDScript" id="GDScript_ub1bo"]
+resource_name = "FoodRoom"
+script/source = "extends BaseRoom
+
+
+func _ready() -> void:
+	super()
+	if GlobalData.get_last_room_name() == 'bedroom':
+		player.global_position = %RightDoor.global_position
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ckym"]
+size = Vector2(396, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8xyd"]
+size = Vector2(11.5, 114)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nj0jr"]
+radius = 25.0
+height = 350.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fyxn2"]
+size = Vector2(11.5, 114)
+
+[sub_resource type="GDScript" id="GDScript_q46vt"]
+resource_name = "LeftDoor"
+script/source = "extends InteractArea
+
+
+func player_interacted():
+	GlobalData.change_scene(\"uid://c7l6p8u8xghk5\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nj0jr"]
+size = Vector2(20, 118)
+
+[sub_resource type="GDScript" id="GDScript_fyxn2"]
+resource_name = "RightDoor"
+script/source = "extends InteractArea
+
+
+func player_interacted():
+	GlobalData.change_scene(\"uid://b2yln1x1ij472\")
+"
+
+[sub_resource type="GDScript" id="GDScript_vn3sd"]
+resource_name = "VerFaca"
+script/source = "extends InteractArea
+
+func player_interacted():
+	ViewerManager.show_viewer_menu(load('uid://b4vscf4nm2e2x'))
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4ltr"]
+size = Vector2(36, 27)
+
+[node name="Food" type="Node2D" unique_id=294846711 node_paths=PackedStringArray("components_node", "player")]
+script = SubResource("GDScript_ub1bo")
+components_node = NodePath("Components")
+player = NodePath("Components/Actors/Player")
+metadata/_custom_type_script = "uid://ctyuyinrtji2k"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1245775011]
+zoom = Vector2(1.7, 1.7)
+limit_left = 0
+limit_top = 0
+limit_right = 382
+limit_bottom = 215
+position_smoothing_enabled = true
+script = ExtResource("2_imk8t")
+
+[node name="Room" type="Node" parent="." unique_id=672397422]
+
+[node name="AreaAlimento" type="Sprite2D" parent="Room" unique_id=1479175775]
+texture = ExtResource("3_ub1bo")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Room" unique_id=215766290]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1459905552]
+position = Vector2(197, 209)
+shape = SubResource("RectangleShape2D_5ckym")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=644791521]
+position = Vector2(-2, 154)
+shape = SubResource("RectangleShape2D_o8xyd")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1273826824]
+position = Vector2(192, 110)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_nj0jr")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1497124869]
+position = Vector2(387, 157)
+shape = SubResource("RectangleShape2D_fyxn2")
+
+[node name="Components" type="Node" parent="." unique_id=1958926823]
+
+[node name="Actors" type="Node" parent="Components" unique_id=1296919711]
+
+[node name="Player" parent="Components/Actors" unique_id=431486351 instance=ExtResource("4_vn3sd")]
+position = Vector2(49, 122)
+
+[node name="Cook" parent="Components/Actors" unique_id=774223920 instance=ExtResource("5_vn3sd")]
+position = Vector2(262, 96)
+
+[node name="Bargirl" parent="Components/Actors" unique_id=1895883273 instance=ExtResource("6_o8xyd")]
+position = Vector2(90, 93)
+
+[node name="Interact" type="Node" parent="." unique_id=1738799043]
+
+[node name="LeftDoor" type="Area2D" parent="Interact" unique_id=1021801132]
+script = SubResource("GDScript_q46vt")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact/LeftDoor" unique_id=188921024]
+position = Vector2(10, 155)
+shape = SubResource("RectangleShape2D_nj0jr")
+
+[node name="RightDoor" type="Area2D" parent="Interact" unique_id=1855550965]
+position = Vector2(366, 3)
+script = SubResource("GDScript_fyxn2")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact/RightDoor" unique_id=1312039010]
+position = Vector2(10, 155)
+shape = SubResource("RectangleShape2D_nj0jr")
+
+[node name="VerFaca" type="Area2D" parent="Interact" unique_id=386090181]
+script = SubResource("GDScript_vn3sd")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact/VerFaca" unique_id=1113327413]
+position = Vector2(309, 90.5)
+shape = SubResource("RectangleShape2D_b4ltr")
+
+[node name="StartPos" type="Node" parent="." unique_id=475058886]
+
+[node name="LeftDoor" type="Marker2D" parent="StartPos" unique_id=163298431]
+position = Vector2(50, 124)
+
+[node name="RightDoor" type="Marker2D" parent="StartPos" unique_id=2047574870]
+unique_name_in_owner = true
+position = Vector2(348, 130)

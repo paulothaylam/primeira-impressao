@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mdu4n02chonp"]
 
-[ext_resource type="Script" uid="uid://ctyuyinrtji2k" path="res://src/rooms/base_room.gd" id="1_81s10"]
+[ext_resource type="Script" uid="uid://ctyuyinrtji2k" path="res://core/system/base_room.gd" id="1_81s10"]
 [ext_resource type="PackedScene" uid="uid://droxnbn8bcvxv" path="res://src/actors/detective/detective.tscn" id="1_ekdea"]
 [ext_resource type="Script" uid="uid://epcitnxftkp7" path="res://src/components/camera/follow_camera.gd" id="2_vxd5k"]
 [ext_resource type="Texture2D" uid="uid://cib2ptj31lkdy" path="res://assets/images/rooms/room01.png" id="3_1le5j"]

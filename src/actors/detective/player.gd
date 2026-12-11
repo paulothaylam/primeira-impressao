@@ -29,6 +29,11 @@ func _input(event: InputEvent) -> void:
 				area.player_interacted()
 				
 
+func _process(delta: float) -> void:
+	var can_act = act_area.get_overlapping_areas().any(func(area):
+		return area is InteractArea and area.needs_enter
+	)
+	warn_act.visible = can_act
 
 func _animation_process():
 	if input_dir == Vector2.ZERO:
@@ -38,11 +43,11 @@ func _animation_process():
 		animator.play("walk")
 
 
-func _on_area_area_entered(area: Area2D) -> void:
-	if area is InteractArea and area.needs_enter:
-		warn_act.visible = true
-
-
-func _on_area_area_exited(area: Area2D) -> void:
-	if area is InteractArea and area.needs_enter:
-		warn_act.visible = false
+#func _on_area_area_entered(area: Area2D) -> void:
+	#if area is InteractArea and area.needs_enter:
+		#warn_act.visible = true
+#
+#
+#func _on_area_area_exited(area: Area2D) -> void:
+	#if area is InteractArea and area.needs_enter:
+		#warn_act.visible = false

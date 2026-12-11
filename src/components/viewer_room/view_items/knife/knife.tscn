@@ -6,6 +6,7 @@
 
 [node name="Knife" type="Node3D" unique_id=197966633]
 script = ExtResource("1_8ivux")
+zoom = 1.5
 
 [node name="Model" type="Node3D" parent="." unique_id=1933716315]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
@@ -14,9 +15,9 @@ transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.136696, 3.3158288)
 
 [node name="Cozi" parent="." unique_id=368097827 instance=ExtResource("3_fvkt5")]
-transform = Transform3D(1, 0, 0, 0, -0.101056315, 0.99488074, 0, -0.99488074, -0.101056315, -0.13720053, 0, -0.03470123)
+transform = Transform3D(1.93, 0, 0, 0, -0.19503868, 1.9201198, 0, -1.9201198, -0.19503868, -0.13720053, 0, -0.03470123)
 finger_owner = 8
 
 [node name="Edga" parent="." unique_id=2116984282 instance=ExtResource("3_fvkt5")]
-transform = Transform3D(1.434, 0, 0, 0, -0.14491476, 1.426659, 0, -1.426659, -0.14491476, -0.27409777, 1.2242435, 0.01860544)
+transform = Transform3D(2.32, 0, 0, 0, -0.23445064, 2.3081234, 0, -2.3081234, -0.23445064, -0.27409777, 1.2000271, 0.01860544)
 finger_owner = 9

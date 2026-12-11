@@ -9,15 +9,15 @@ script = ExtResource("1_j3ryp")
 metadata/_custom_type_script = "uid://bqfgqyr31uyjx"
 
 [node name="Model" type="Node3D" parent="." unique_id=658669417]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="Barista" parent="Model" unique_id=368097827 instance=ExtResource("3_ot2pu")]
+transform = Transform3D(24.03, 0, 0, 0, 24.03, 0, 0, 0, 24.03, 1.3513236, 8.456021, 3.7543905)
+finger_owner = 1
+
+[node name="Secre" parent="Model" unique_id=1184324999 instance=ExtResource("3_ot2pu")]
+transform = Transform3D(24.354849, 16.676111, -16.97301, -19.23656, 28.09429, 0, 14.004659, 9.58919, 29.516968, 2.547654, 2.6522002, 3.7605617)
+finger_owner = 5
 
 [node name="garrafaquebrada" parent="Model" unique_id=1153428243 instance=ExtResource("2_ot2pu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.309308, -3.673251)
-
-[node name="Barista" parent="." unique_id=368097827 instance=ExtResource("3_ot2pu")]
-transform = Transform3D(12.015, 0, 0, 0, 12.015, 0, 0, 0, 12.015, 0.6756618, 4.2280107, 1.8771952)
-finger_owner = 1
-
-[node name="Secre" parent="." unique_id=1184324999 instance=ExtResource("3_ot2pu")]
-transform = Transform3D(6.1521945, -8.42287, 5.9637237, 0, -6.9429593, -9.805894, 10.320404, 5.0210376, -3.5550923, 1.2779288, 1.3261001, 1.8802809)
-finger_owner = 5

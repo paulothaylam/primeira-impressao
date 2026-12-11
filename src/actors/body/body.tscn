@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bt6cpfc36c7l0"]
+
+[ext_resource type="Texture2D" uid="uid://bujn8w3hggwv4" path="res://assets/images/tilemap/actors/body/dead_body.png" id="1_ll0no"]
+
+[node name="Body" type="Node2D" unique_id=123578850]
+
+[node name="DeadBody" type="Sprite2D" parent="." unique_id=1746382064]
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_ll0no")

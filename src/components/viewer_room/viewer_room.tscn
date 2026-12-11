@@ -8,6 +8,7 @@
 
 [sub_resource type="Environment" id="Environment_5ckym"]
 background_energy_multiplier = 0.2
+glow_enabled = true
 
 [node name="InspectMenu" type="Node3D" unique_id=796651706]
 script = ExtResource("1_vcvrc")

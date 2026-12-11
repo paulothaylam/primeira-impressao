@@ -2,12 +2,22 @@
 
 [ext_resource type="Theme" uid="uid://yffvp0dbe4wj" path="res://assets/resource/styles/main_style.tres" id="1_vivct"]
 [ext_resource type="Texture2D" uid="uid://dcb61o11yj1h2" path="res://assets/images/ui/box.png" id="2_6ut4k"]
+[ext_resource type="Script" uid="uid://y80cwidnhhmu" path="res://src/ui/main_menu/main_menu.gd" id="2_hhctb"]
 [ext_resource type="Texture2D" uid="uid://dn3ujuga7elfe" path="res://assets/images/ui/main_menu/play.png" id="3_hhctb"]
 [ext_resource type="Texture2D" uid="uid://cctdgpthy8lwj" path="res://assets/images/ui/main_menu/options.png" id="4_2rik1"]
 [ext_resource type="Texture2D" uid="uid://bcpccl03fw6ag" path="res://assets/images/ui/main_menu/exit.png" id="5_776kc"]
+[ext_resource type="Texture2D" uid="uid://4ve8jycro50a" path="res://assets/images/ui/box_specular.png" id="5_odgsv"]
+[ext_resource type="Texture2D" uid="uid://b6cufvo8epoih" path="res://assets/images/ui/main_menu/logo.png" id="7_2rik1"]
+[ext_resource type="Script" uid="uid://1xluodkpnre3" path="res://addons/ropesim/RopeHandle.gd" id="7_776kc"]
+[ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="8_2rik1"]
+[ext_resource type="Texture2D" uid="uid://c2su064qgsufo" path="res://assets/images/projector_flashlight/circle.png" id="11_odgsv"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ckym"]
-texture = ExtResource("2_6ut4k")
+[sub_resource type="CanvasTexture" id="CanvasTexture_nj0jr"]
+diffuse_texture = ExtResource("2_6ut4k")
+specular_texture = ExtResource("5_odgsv")
+texture_filter = 1
+
+[sub_resource type="Environment" id="Environment_5ckym"]
 
 [node name="MainMenu" type="Control" unique_id=807246265]
 layout_mode = 3
@@ -17,15 +27,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_vivct")
+script = ExtResource("2_hhctb")
 
-[node name="Panel" type="Panel" parent="." unique_id=527841973]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_5ckym")
+[node name="Box" type="Sprite2D" parent="." unique_id=1988527180]
+scale = Vector2(1.6666666, 1.6712964)
+texture = SubResource("CanvasTexture_nj0jr")
+centered = false
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1068467341]
+position = Vector2(400, 115)
+texture = ExtResource("7_2rik1")
 
 [node name="Jogar" type="Control" parent="." unique_id=283875164]
 anchors_preset = 0
@@ -62,6 +73,12 @@ layout_mode = 2
 texture = ExtResource("3_hhctb")
 metadata/_edit_lock_ = true
 
+[node name="Rope2" type="Node2D" parent="Jogar" unique_id=17850542]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(31, 5)
+script = ExtResource("8_2rik1")
+metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
+
 [node name="Options" type="Control" parent="." unique_id=2079570454]
 anchors_preset = 0
 offset_left = 186.0
@@ -96,6 +113,20 @@ metadata/_edit_lock_ = true
 layout_mode = 2
 texture = ExtResource("4_2rik1")
 metadata/_edit_lock_ = true
+
+[node name="RopeHandle" type="Marker2D" parent="Options" unique_id=1610256964]
+position = Vector2(28, 4)
+script = ExtResource("7_776kc")
+strength = 1.0
+rope_path = NodePath("../../Exit/Rope")
+metadata/_custom_type_script = "uid://1xluodkpnre3"
+
+[node name="RopeHandle2" type="Marker2D" parent="Options" unique_id=2089662721]
+position = Vector2(28, 4)
+script = ExtResource("7_776kc")
+strength = 1.0
+rope_path = NodePath("../../Jogar/Rope2")
+metadata/_custom_type_script = "uid://1xluodkpnre3"
 
 [node name="Exit" type="Control" parent="." unique_id=721310763]
 anchors_preset = 0
@@ -132,11 +163,22 @@ layout_mode = 2
 texture = ExtResource("5_776kc")
 metadata/_edit_lock_ = true
 
-[node name="Line2D" type="Line2D" parent="." unique_id=1457887213]
-position = Vector2(-1, -1)
-points = PackedVector2Array(97, 207, 196, 139, 185, 74, 102, 64)
-width = 4.092
-default_color = Color(1, 0.1882353, 0.2, 1)
-joint_mode = 2
-begin_cap_mode = 2
-end_cap_mode = 2
+[node name="Rope" type="Node2D" parent="Exit" unique_id=1897807851]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(37, 4)
+script = ExtResource("8_2rik1")
+metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=626056991]
+environment = SubResource("Environment_5ckym")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1614424531]
+position = Vector2(329, 188)
+texture = ExtResource("11_odgsv")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=920782501]
+color = Color(0.28120112, 0.28120112, 0.28120112, 1)
+
+[connection signal="pressed" from="Jogar/Button" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Options/Button" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Exit/Button" to="." method="_on_exit_pressed"]
