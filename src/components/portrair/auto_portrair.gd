@@ -9,8 +9,9 @@ func _ready() -> void:
 	_update_portrait(character)
 
 func _update_portrait(new_char:GlobalData.CHARACTERS):
-	if !root: return
+	
 	character = new_char
+	if !root: return
 	
 	root.remove_child(root.get_child(0))
 	var char_name:String  = GlobalData.CHARACTERS.find_key(character).to_lower()

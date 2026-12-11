@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bg6jwirbngjis"]
 
 [ext_resource type="Shader" uid="uid://d3ylmvadf0vmi" path="res://assets/resource/shaders/crt_vhs.gdshader" id="1_fhiw2"]
+[ext_resource type="Script" uid="uid://d3fy7okdurqwr" path="res://src/components/camera/open_inventory.gd" id="1_nm75c"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f64iu"]
 shader = ExtResource("1_fhiw2")
@@ -41,6 +42,7 @@ fill_to = Vector2(0, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=112873171]
 layer = 9999
+script = ExtResource("1_nm75c")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1033735914]
 material = SubResource("ShaderMaterial_f64iu")

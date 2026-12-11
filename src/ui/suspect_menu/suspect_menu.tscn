@@ -1,0 +1,594 @@
+[gd_scene format=3 uid="uid://dk0anb00bcfs0"]
+
+[ext_resource type="Theme" uid="uid://yffvp0dbe4wj" path="res://assets/resource/styles/main_style.tres" id="1_b01jv"]
+[ext_resource type="Script" uid="uid://hqhnqc17tbbn" path="res://src/ui/suspect_menu/suspect_menu.gd" id="2_oq1lj"]
+[ext_resource type="Texture2D" uid="uid://dcb61o11yj1h2" path="res://assets/images/ui/box.png" id="2_usgug"]
+[ext_resource type="Texture2D" uid="uid://4ve8jycro50a" path="res://assets/images/ui/box_specular.png" id="3_oq1lj"]
+[ext_resource type="PackedScene" uid="uid://b023e4365jha3" path="res://src/components/portrair/portrair.tscn" id="4_s524o"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_mmvt7"]
+diffuse_texture = ExtResource("2_usgug")
+specular_texture = ExtResource("3_oq1lj")
+texture_filter = 1
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_5ckym"]
+resource_name = "fotos"
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_b01jv"]
+resource_name = "sus"
+
+[node name="SuspectMenu" type="Control" unique_id=1580901198]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_b01jv")
+script = ExtResource("2_oq1lj")
+
+[node name="Box" type="Sprite2D" parent="." unique_id=1283869653]
+scale = Vector2(1.6666666, 1.6712964)
+texture = SubResource("CanvasTexture_mmvt7")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="Fotos" type="HBoxContainer" parent="." unique_id=202997421]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 183.0
+offset_right = 592.0
+offset_bottom = 293.0
+
+[node name="Foto" type="Control" parent="Fotos" unique_id=805524084 groups=["fotos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Fotos/Foto" unique_id=454625785]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5ckym")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Fotos/Foto/Button" unique_id=257086268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Fotos/Foto/Button/MarginContainer" unique_id=1977208331]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Fotos/Foto/Button/MarginContainer" unique_id=1807322155 groups=["photo_list"]]
+layout_mode = 2
+expand_mode = 1
+
+[node name="Marker2D" type="Marker2D" parent="Fotos/Foto/Button" unique_id=1998443340]
+position = Vector2(51, 7)
+
+[node name="Foto2" type="Control" parent="Fotos" unique_id=1112879725 groups=["fotos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Fotos/Foto2" unique_id=24164735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5ckym")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Fotos/Foto2/Button" unique_id=1921389783]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Fotos/Foto2/Button/MarginContainer" unique_id=225315774]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Fotos/Foto2/Button/MarginContainer" unique_id=163484289 groups=["photo_list"]]
+layout_mode = 2
+expand_mode = 1
+
+[node name="Marker2D" type="Marker2D" parent="Fotos/Foto2/Button" unique_id=1852451898]
+position = Vector2(51, 7)
+
+[node name="Foto3" type="Control" parent="Fotos" unique_id=2005216928 groups=["fotos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Fotos/Foto3" unique_id=239109509]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5ckym")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Fotos/Foto3/Button" unique_id=1632988036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Fotos/Foto3/Button/MarginContainer" unique_id=1681385221]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Fotos/Foto3/Button/MarginContainer" unique_id=543500243 groups=["photo_list"]]
+layout_mode = 2
+expand_mode = 1
+
+[node name="Marker2D" type="Marker2D" parent="Fotos/Foto3/Button" unique_id=1602529502]
+position = Vector2(51, 7)
+
+[node name="Foto4" type="Control" parent="Fotos" unique_id=1455163115 groups=["fotos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Fotos/Foto4" unique_id=824906412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5ckym")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Fotos/Foto4/Button" unique_id=1714181716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Fotos/Foto4/Button/MarginContainer" unique_id=1058849656]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Fotos/Foto4/Button/MarginContainer" unique_id=1230088955 groups=["photo_list"]]
+layout_mode = 2
+expand_mode = 1
+
+[node name="Marker2D" type="Marker2D" parent="Fotos/Foto4/Button" unique_id=1029846624]
+position = Vector2(51, 7)
+
+[node name="Foto5" type="Control" parent="Fotos" unique_id=1724393768 groups=["fotos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Fotos/Foto5" unique_id=1888247327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5ckym")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Fotos/Foto5/Button" unique_id=501586683]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Fotos/Foto5/Button/MarginContainer" unique_id=1904537463]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Fotos/Foto5/Button/MarginContainer" unique_id=735392296 groups=["photo_list"]]
+layout_mode = 2
+expand_mode = 1
+
+[node name="Marker2D" type="Marker2D" parent="Fotos/Foto5/Button" unique_id=1819113163]
+position = Vector2(51, 7)
+
+[node name="Suspeitos" type="HBoxContainer" parent="." unique_id=1557440762]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 44.0
+offset_right = 589.0
+offset_bottom = 133.0
+
+[node name="Barista" type="Control" parent="Suspeitos" unique_id=1272428786 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Barista" unique_id=511416337]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Barista/Button" unique_id=1403013095]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Barista/Button/MarginContainer" unique_id=645393500]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Barista/Button/MarginContainer" unique_id=1891770957 instance=ExtResource("4_s524o")]
+layout_mode = 2
+character = 1
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Barista/Button" unique_id=854139106]
+position = Vector2(36, 7)
+
+[node name="Garçonete" type="Control" parent="Suspeitos" unique_id=249058613 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Garçonete" unique_id=40172763]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Garçonete/Button" unique_id=1245447003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Garçonete/Button/MarginContainer" unique_id=498987829]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Garçonete/Button/MarginContainer" unique_id=1556515980 instance=ExtResource("4_s524o")]
+layout_mode = 2
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Garçonete/Button" unique_id=1592517957]
+position = Vector2(36, 7)
+
+[node name="Empresaria" type="Control" parent="Suspeitos" unique_id=981267421 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Empresaria" unique_id=2098084802]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Empresaria/Button" unique_id=1314289481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Empresaria/Button/MarginContainer" unique_id=175383620]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Empresaria/Button/MarginContainer" unique_id=224977722 instance=ExtResource("4_s524o")]
+layout_mode = 2
+character = 3
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Empresaria/Button" unique_id=1111284809]
+position = Vector2(36, 7)
+
+[node name="Irmão" type="Control" parent="Suspeitos" unique_id=1492735574 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Irmão" unique_id=1218739068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Irmão/Button" unique_id=817080096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Irmão/Button/MarginContainer" unique_id=2039173103]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Irmão/Button/MarginContainer" unique_id=1906159376 instance=ExtResource("4_s524o")]
+layout_mode = 2
+character = 7
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Irmão/Button" unique_id=871871583]
+position = Vector2(36, 7)
+
+[node name="Esposa" type="Control" parent="Suspeitos" unique_id=645964450 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Esposa" unique_id=1325808014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Esposa/Button" unique_id=661554900]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Esposa/Button/MarginContainer" unique_id=466536380]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Esposa/Button/MarginContainer" unique_id=1960028916 instance=ExtResource("4_s524o")]
+layout_mode = 2
+character = 6
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Esposa/Button" unique_id=294127306]
+position = Vector2(36, 7)
+
+[node name="Cozinheiro" type="Control" parent="Suspeitos" unique_id=145984557 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Cozinheiro" unique_id=1138953428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Cozinheiro/Button" unique_id=1550804872]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Cozinheiro/Button/MarginContainer" unique_id=1473297236]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Cozinheiro/Button/MarginContainer" unique_id=1993412880 instance=ExtResource("4_s524o")]
+layout_mode = 2
+character = 8
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Cozinheiro/Button" unique_id=137556756]
+position = Vector2(36, 7)
+
+[node name="Secretario" type="Control" parent="Suspeitos" unique_id=499489886 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Secretario" unique_id=1132767601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Secretario/Button" unique_id=1953344994]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Secretario/Button/MarginContainer" unique_id=1479293733]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Secretario/Button/MarginContainer" unique_id=336724273 instance=ExtResource("4_s524o")]
+layout_mode = 2
+character = 5
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Secretario/Button" unique_id=792556898]
+position = Vector2(36, 7)
+
+[node name="Secretario2" type="Control" parent="Suspeitos" unique_id=2055125060 groups=["suspeitos"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="Suspeitos/Secretario2" unique_id=19421300]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b01jv")
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Suspeitos/Secretario2/Button" unique_id=311565740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Suspeitos/Secretario2/Button/MarginContainer" unique_id=171156154]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Portrait" parent="Suspeitos/Secretario2/Button/MarginContainer" unique_id=208946556 instance=ExtResource("4_s524o")]
+layout_mode = 2
+character = 5
+
+[node name="Marker2D" type="Marker2D" parent="Suspeitos/Secretario2/Button" unique_id=1443734290]
+position = Vector2(36, 7)
+
+[node name="Button" type="Button" parent="." unique_id=1276054067]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 237.0
+offset_top = 294.0
+offset_right = 393.0
+offset_bottom = 356.0
+text = "Aceitar?"
+
+[node name="SusTxt" type="Label" parent="." unique_id=403706468]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 51.0
+offset_top = 144.0
+offset_right = 139.0
+offset_bottom = 172.0
+text = "Suspeita:"
+
+[node name="ArmaTxt" type="Label" parent="." unique_id=1907863854]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 402.0
+offset_top = 145.0
+offset_right = 490.0
+offset_bottom = 173.0
+text = "Arma:"

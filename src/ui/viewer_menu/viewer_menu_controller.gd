@@ -13,7 +13,7 @@ extends CanvasLayer
 
 var current_photo:Texture = null
 var already_took_photo:bool = false
-
+var item_name:String = ""
 var style_background:StyleBoxFlat = StyleBoxFlat.new()
 
 func _ready() -> void:
@@ -30,7 +30,8 @@ func finger_print_founded(fp:FingerPrint):
 	pass
 
 func _exit_tree() -> void:
-	if current_photo: GlobalData.photo_list.append(current_photo)
+	if current_photo and len(GlobalData.photo_list) <= GlobalData.MAX_PHOTO: 
+		GlobalData.photo_list.append(current_photo.duplicate(true))
 
 func disable_camera_mode():
 	already_took_photo = true
@@ -58,7 +59,8 @@ func _on_view_menu_took_photo_in() -> void:
 ## Foto tirada e voltando ao normal
 func _on_view_menu_took_photo_out(photo: Texture) -> void:
 	set_bg_opacity()
-	current_photo = photo 
+	current_photo = photo
+	current_photo.resource_name = item_name 
 	view_menu.visible = true
 	fc_menu.change_photo(photo)
 	polaroid.texture = photo
@@ -73,7 +75,7 @@ func open_viewer_menu(model:Node3D):
 	GlobalData.in_cutsene = true
 	inspect_room.change_item(model)
 	inspect_room.play_anim(true)
-	
+	item_name = model.name
 	update_fp_check()
 
 func update_fp_check():
