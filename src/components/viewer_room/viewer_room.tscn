@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c2su064qgsufo" path="res://assets/images/projector_flashlight/circle.png" id="1_q2uqx"]
 [ext_resource type="Script" uid="uid://d1ogwdxfc4v0b" path="res://src/components/viewer_room/viewer_room.gd" id="1_vcvrc"]
+[ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="2_56g2q"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_5ckym"]
 
@@ -16,6 +17,11 @@ script = ExtResource("1_vcvrc")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelInspect" unique_id=505450650]
 mesh = SubResource("BoxMesh_5ckym")
 
+[node name="Digital" parent="ModelInspect/MeshInstance3D" unique_id=368097827 instance=ExtResource("2_56g2q")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -0.098917335, 0.50200295, 0.19838637)
+size = Vector3(0.08, 0.02, 0.08)
+finger_owner = 2
+
 [node name="Lights" type="Node" parent="." unique_id=357953326]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1045489724]
@@ -26,11 +32,11 @@ sky_mode = 1
 [node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1545334588]
 transform = Transform3D(0.7297828, 0.08940406, -0.6778082, 0.16469267, 0.9392287, 0.30120724, 0.6635461, -0.3314459, 0.67070884, -2.2015486, 0.92681456, 1.9898076)
 visible = false
-light_energy = 1.5
+light_energy = 3.43
 light_projector = ExtResource("1_q2uqx")
 shadow_enabled = true
-spot_range = 4.106509
-spot_angle = 14.158317
+spot_range = 4.3211064
+spot_angle = 27.550938
 spot_angle_attenuation = 1.7470028
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=361077525]

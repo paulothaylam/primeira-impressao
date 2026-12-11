@@ -15,10 +15,10 @@ extends CanvasLayer
 @export var will_block_other_input: bool = true
 
 ## The action to use for advancing the dialogue
-@export var next_action: StringName = &"ui_accept"
+@export var next_action: StringName = &"act_1"
 
 ## The action to use to skip typing the dialogue
-@export var skip_action: StringName = &"ui_cancel"
+@export var skip_action: StringName = &"act_2"
 
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
@@ -61,7 +61,7 @@ var mutation_cooldown: Timer = Timer.new()
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = %CharacterLabel
 
-@onready var character_image: TextureRect = %CharacterImage
+@onready var character_image = %Portrait
 
 ## The label showing the currently spoken dialogue
 @onready var dialogue_label: DialogueLabel = %DialogueLabel
@@ -134,7 +134,10 @@ func apply_dialogue_line() -> void:
 	balloon.grab_focus()
 	
 	#character_image.texture = 
-	
+	#print(tr(dialogue_line.character, "dialogue").to_upper())
+	var char_line = tr(dialogue_line.character, "dialogue").to_upper()
+	if GlobalData.CHARACTERS.has(char_line):
+		character_image.character = GlobalData.CHARACTERS.get(char_line)
 	character_label.visible = false
 	#character_label.visible = not dialogue_line.character.is_empty()
 	#character_label.text = tr(dialogue_line.character, "dialogue")

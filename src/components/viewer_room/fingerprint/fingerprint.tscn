@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b7vwnqstpsy30"]
+
+[ext_resource type="Script" uid="uid://ctt2rl7wk6oh2" path="res://src/components/viewer_room/fingerprint/fingerprint.gd" id="1_k804h"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0f16t"]
+load_path = "res://.godot/imported/finger-print.png-c8eeffa9ea1fdba000d3764998bec0a7.ctex"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ckym"]
+size = Vector3(0.05, 0.05, 0.05)
+
+[node name="Digital" type="Decal" unique_id=368097827]
+size = Vector3(0.011166992, 0.022025757, 0.025573654)
+texture_albedo = SubResource("CompressedTexture2D_0f16t")
+modulate = Color(1, 0, 0, 1)
+script = ExtResource("1_k804h")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1523381429]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1260555192]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_5ckym")
+
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

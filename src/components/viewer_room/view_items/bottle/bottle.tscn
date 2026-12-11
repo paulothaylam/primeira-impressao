@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://jh2i1356urqf"]
+
+[ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_wfocy"]
+[ext_resource type="PackedScene" uid="uid://c3ep6c528tfou" path="res://assets/resource/models/items/frasco/frasco.glb" id="2_7sw14"]
+[ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_7sw14"]
+
+[node name="Bottle" type="Node3D" unique_id=222728525]
+script = ExtResource("1_wfocy")
+metadata/_custom_type_script = "uid://bqfgqyr31uyjx"
+
+[node name="Model" type="Node3D" parent="." unique_id=787722785]
+
+[node name="frasco" parent="Model" unique_id=1947637125 instance=ExtResource("2_7sw14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05771303, -0.92600167, 0.016988277)
+
+[node name="Empres" parent="." unique_id=368097827 instance=ExtResource("3_7sw14")]
+transform = Transform3D(2.176, 0, 0, 0, -1.4304484, 1.6397542, 0, -1.6397542, -1.4304484, 0.2591604, 1.0327666, -0.63839364)
+finger_owner = 3

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bl4oghfql8rnv" path="res://src/ui/dialogue_menu/balloon.gd" id="1_0pue7"]
 [ext_resource type="Theme" uid="uid://yffvp0dbe4wj" path="res://assets/resource/styles/main_style.tres" id="2_0pue7"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="3_anubd"]
+[ext_resource type="PackedScene" uid="uid://b023e4365jha3" path="res://src/components/portrair/portrair.tscn" id="3_p5coa"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="4_f8i7l"]
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
@@ -61,7 +62,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -187.0
+offset_top = -156.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -80,12 +81,11 @@ theme_override_constants/margin_bottom = 3
 [node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer" unique_id=1685890612]
 layout_mode = 2
 
-[node name="CharacterImage" type="TextureRect" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=932971023]
+[node name="Portrait" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1891770957 instance=ExtResource("3_p5coa")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.3
-expand_mode = 2
+size_flags_stretch_ratio = 0.25
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1890134056]
 layout_mode = 2

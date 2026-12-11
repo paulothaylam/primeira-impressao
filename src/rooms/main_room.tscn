@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://uj86tgsa8tmp"]
+
+[ext_resource type="Script" uid="uid://epcitnxftkp7" path="res://src/components/camera/follow_camera.gd" id="2_yd4fy"]
+[ext_resource type="Texture2D" uid="uid://cib2ptj31lkdy" path="res://assets/images/rooms/room01.png" id="3_r8y56"]
+[ext_resource type="PackedScene" uid="uid://droxnbn8bcvxv" path="res://src/actors/detective/detective.tscn" id="4_jmon2"]
+
+[sub_resource type="GDScript" id="GDScript_5ckym"]
+resource_name = "main_room"
+script/source = "extends BaseRoom
+
+
+func _ready() -> void:
+	super()
+	if GlobalData.get_last_room_name() == 'bar':
+		player.global_position = %Bar.global_position
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3645"]
+size = Vector2(5.5, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fmok"]
+size = Vector2(386, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8weyt"]
+size = Vector2(386, 20)
+
+[sub_resource type="GDScript" id="GDScript_bdjhf"]
+resource_name = "objviwer"
+script/source = "extends InteractArea
+
+
+func player_interacted():
+	DialogueManager.show_dialogue_balloon(load(\"uid://dje1e3ehfvoh8\"))
+	#GlobalData.change_scene(\"uid://c05xer3w1luxu\")
+	#get_tree().change_scene_to_file(\"uid://c05xer3w1luxu\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqytg"]
+size = Vector2(81.375, 61.25)
+
+[sub_resource type="GDScript" id="GDScript_nqytg"]
+resource_name = "portaBar"
+script/source = "extends InteractArea
+
+func player_interacted():
+	GlobalData.change_scene(\"uid://c05xer3w1luxu\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yd4fy"]
+size = Vector2(29, 89.25)
+
+[sub_resource type="GDScript" id="GDScript_ujiwj"]
+resource_name = "balcaovazio"
+script/source = "extends InteractArea
+
+func player_interacted():
+	DialogueManager.show_dialogue_balloon(load(\"uid://bmcbs0d0jab8p\"))
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8y56"]
+size = Vector2(126, 61.25)
+
+[node name="BaseRoom" type="Node2D" unique_id=1657962079 node_paths=PackedStringArray("components_node", "player")]
+script = SubResource("GDScript_5ckym")
+components_node = NodePath("Components")
+player = NodePath("Components/Actors/Player")
+metadata/_custom_type_script = "uid://ctyuyinrtji2k"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=777393429]
+zoom = Vector2(1.7, 1.7)
+limit_left = 0
+limit_top = 0
+limit_right = 382
+limit_bottom = 215
+position_smoothing_enabled = true
+script = ExtResource("2_yd4fy")
+
+[node name="Room" type="Node" parent="." unique_id=1990804560]
+
+[node name="Room01" type="Sprite2D" parent="Room" unique_id=652792066]
+texture = ExtResource("3_r8y56")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Room" unique_id=1245522220]
+position = Vector2(48, 114)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=393383073]
+position = Vector2(337, 49)
+shape = SubResource("RectangleShape2D_h3645")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1395226]
+position = Vector2(-50, 47)
+shape = SubResource("RectangleShape2D_h3645")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=481510100]
+position = Vector2(145, 3)
+shape = SubResource("RectangleShape2D_5fmok")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Room/StaticBody2D" unique_id=1116607038]
+position = Vector2(144, 93)
+shape = SubResource("RectangleShape2D_8weyt")
+
+[node name="Components" type="Node" parent="." unique_id=399939989]
+
+[node name="Actors" type="Node" parent="Components" unique_id=1032345428]
+
+[node name="Player" parent="Components/Actors" unique_id=431486351 instance=ExtResource("4_jmon2")]
+position = Vector2(48, 114)
+
+[node name="Interation" type="Node" parent="." unique_id=1514877904]
+
+[node name="PortaSaida" type="Area2D" parent="Interation" unique_id=1600702290]
+script = SubResource("GDScript_bdjhf")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interation/PortaSaida" unique_id=1811518948]
+position = Vector2(67.3125, 56.375)
+shape = SubResource("RectangleShape2D_nqytg")
+
+[node name="PortaBar" type="Area2D" parent="Interation" unique_id=139868835]
+position = Vector2(276, 92)
+script = SubResource("GDScript_nqytg")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interation/PortaBar" unique_id=146706866]
+position = Vector2(93.5, 70.375)
+shape = SubResource("RectangleShape2D_yd4fy")
+
+[node name="Balcao" type="Area2D" parent="Interation" unique_id=454107002]
+position = Vector2(161, 12)
+script = SubResource("GDScript_ujiwj")
+metadata/_custom_type_script = "uid://dxltgcv6ig42m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interation/Balcao" unique_id=873205909]
+position = Vector2(87, 56.375)
+shape = SubResource("RectangleShape2D_r8y56")
+
+[node name="StartPos" type="Node" parent="." unique_id=408387396]
+
+[node name="Bar" type="Marker2D" parent="StartPos" unique_id=1534692227]
+unique_name_in_owner = true
+position = Vector2(323, 121)
+
+[node name="Main" type="Marker2D" parent="StartPos" unique_id=1067698095]
+unique_name_in_owner = true
+position = Vector2(49, 114)

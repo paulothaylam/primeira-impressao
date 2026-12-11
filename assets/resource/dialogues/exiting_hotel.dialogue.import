@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dje1e3ehfvoh8"
+path="res://.godot/imported/exiting_hotel.dialogue-32e208f7ff533d637744e946742ac98e.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/exiting_hotel.dialogue"
+dest_files=["res://.godot/imported/exiting_hotel.dialogue-32e208f7ff533d637744e946742ac98e.tres"]
+
+[params]
+
+defaults=true

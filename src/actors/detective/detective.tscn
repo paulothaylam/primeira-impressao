@@ -174,7 +174,7 @@ _data = {
 size = Vector2(39, 17)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nj0jr"]
-size = Vector2(40, 83)
+size = Vector2(40, 63)
 
 [node name="Player" type="CharacterBody2D" unique_id=431486351]
 script = ExtResource("1_tps1c")
@@ -195,5 +195,29 @@ shape = SubResource("RectangleShape2D_5ckym")
 [node name="Area" type="Area2D" parent="." unique_id=2049981774]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1785124381]
-position = Vector2(0, -8.5)
+position = Vector2(0, 20.5)
 shape = SubResource("RectangleShape2D_nj0jr")
+
+[node name="WarningAct" type="Control" parent="." unique_id=1547340480]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -58.0
+offset_top = -69.0
+offset_right = 60.0
+offset_bottom = -50.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="WarningAct" unique_id=451513654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[wave]Press E[wave]"
+horizontal_alignment = 1
+
+[connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]
+[connection signal="area_exited" from="Area" to="." method="_on_area_area_exited"]

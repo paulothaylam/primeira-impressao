@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cqvia1ji3wsfu"]
+
+[ext_resource type="Texture2D" uid="uid://cvas3y8mmgl0u" path="res://assets/images/tilemap/actors/brother/brother.png" id="1_epmvp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eju7t"]
+atlas = ExtResource("1_epmvp")
+region = Rect2(0, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mh0b"]
+atlas = ExtResource("1_epmvp")
+region = Rect2(80, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmo4g"]
+atlas = ExtResource("1_epmvp")
+region = Rect2(160, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjwa1"]
+atlas = ExtResource("1_epmvp")
+region = Rect2(240, 0, 80, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ckym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eju7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mh0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmo4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjwa1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Brother" type="Node2D" unique_id=138486596]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1809253396]
+sprite_frames = SubResource("SpriteFrames_5ckym")
+autoplay = "default"

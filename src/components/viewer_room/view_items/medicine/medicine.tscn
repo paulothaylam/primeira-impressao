@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b8rniuqw468un"]
+
+[ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_h2jfj"]
+[ext_resource type="PackedScene" uid="uid://cqga3nme6o6nj" path="res://assets/resource/models/items/remedio/remedio.glb" id="2_h2jfj"]
+[ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_ookrl"]
+
+[node name="Remedio" type="Node3D" unique_id=1274837127]
+script = ExtResource("1_h2jfj")
+
+[node name="Model" type="Node3D" parent="." unique_id=1583665643]
+transform = Transform3D(0.431, 0, 0, 0, 0.431, 0, 0, 0, 0.431, 0, 0, 0)
+
+[node name="remedio" parent="Model" unique_id=1795909594 instance=ExtResource("2_h2jfj")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.29885983, -3.8965847, 7.9601774)
+
+[node name="Garco" parent="." unique_id=368097827 instance=ExtResource("3_ookrl")]
+transform = Transform3D(3.1649463, -6.0273213, -0.058111995, 5.901432, 3.0851948, 1.4154629, -1.2268159, -0.708403, 6.6589756, 0.9707502, 0.59597415, 0)
+finger_owner = 2
+
+[node name="Edga" parent="." unique_id=1710093145 instance=ExtResource("3_ookrl")]
+transform = Transform3D(3.1958804, -6.0111494, -0.036001924, 3.6560938, 1.9113597, 5.415584, -4.771602, -2.5615726, 4.125412, 0.85293615, 0.8461334, -0.71265924)
+finger_owner = 9
+
+[node name="Irmao" parent="." unique_id=1996831456 instance=ExtResource("3_ookrl")]
+transform = Transform3D(5.0831122, 3.219131, 3.1855965, 0, -4.7887115, 4.839123, 4.5288877, -3.6130736, -3.5754354, 0.84060526, 1.8025167, 0)
+finger_owner = 7

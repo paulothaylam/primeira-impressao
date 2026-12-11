@@ -1,13 +1,45 @@
 [gd_scene format=3 uid="uid://d3ljo20yc1qm0"]
 
-[ext_resource type="Script" uid="uid://dpdrucw5d3h08" path="res://src/ui/viewer_menu/viewer_menu.gd" id="1_7hag6"]
+[ext_resource type="Script" uid="uid://d2r3hn7h8rah4" path="res://src/ui/viewer_menu/viewer_menu_controller.gd" id="1_0ngpv"]
 [ext_resource type="PackedScene" uid="uid://i723m81aau65" path="res://src/components/viewer_room/viewer_room.tscn" id="1_83etr"]
+[ext_resource type="Script" uid="uid://brl6ryvtqv5yv" path="res://src/ui/viewer_menu/camera_menu.gd" id="3_0ngpv"]
+[ext_resource type="Theme" uid="uid://yffvp0dbe4wj" path="res://assets/resource/styles/main_style.tres" id="3_wb8v4"]
+[ext_resource type="Texture2D" uid="uid://bqtpmsqn557bc" path="res://assets/images/ui/camera_menu/camera_button.svg" id="5_rxtmq"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rjrx"]
-bg_color = Color(0, 0, 0, 0.56078434)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ckym"]
+bg_color = Color(0, 0, 0, 0.54509807)
+
+[sub_resource type="GDScript" id="GDScript_5ckym"]
+resource_name = "FingerPrintMenu"
+script/source = "extends Control
+
+const PORTRAIT = preload(\"uid://b023e4365jha3\")
+
+@onready var photo_list = %PhotoList
+
+func add_photo(chara:GlobalData.CHARACTERS):
+	var pt:Portrait = PORTRAIT.instantiate()
+	photo_list.add_child(pt)
+	pt.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pt.character = chara
+"
+
+[sub_resource type="GDScript" id="GDScript_rxtmq"]
+resource_name = "ReplicatePhoto"
+script/source = "extends Control
+
+@onready var photo_fc = $MainPhoto
+@onready var exit_menu = $Exit
+
+func change_photo(texture:Texture):
+	photo_fc.texture = texture
+	
+func _on_exit_pressed() -> void:
+	visible = false
+"
 
 [node name="InspectMenu" type="CanvasLayer" unique_id=1716370149]
-script = ExtResource("1_7hag6")
+script = ExtResource("1_0ngpv")
 
 [node name="Control" type="Control" parent="." unique_id=1208802827]
 layout_mode = 3
@@ -17,31 +49,196 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=653474244]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_5rjrx")
+[node name="Background" type="Panel" parent="Control" unique_id=520051316]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ckym")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Control" unique_id=1851084429]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 66.0
-offset_top = -76.0
-offset_right = 66.0
-offset_bottom = 76.0
+offset_left = -2.0
+offset_right = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
 
 [node name="SubViewport" type="SubViewport" parent="Control/SubViewportContainer" unique_id=1737211584]
 transparent_bg = true
 handle_input_locally = false
+physics_object_picking = true
+size = Vector2i(644, 360)
 render_target_update_mode = 4
 
 [node name="InspectRoom" parent="Control/SubViewportContainer/SubViewport" unique_id=796651706 instance=ExtResource("1_83etr")]
 unique_name_in_owner = true
+
+[node name="ViewMenu" type="Control" parent="Control" unique_id=823217654]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_0ngpv")
+
+[node name="CameraMenu" type="Control" parent="Control/ViewMenu" unique_id=1418679157]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Photo" type="Control" parent="Control/ViewMenu/CameraMenu" unique_id=1499263333]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme = ExtResource("3_wb8v4")
+
+[node name="PhotoButton" type="Button" parent="Control/ViewMenu/CameraMenu/Photo" unique_id=683890500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+icon_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/ViewMenu/CameraMenu/Photo/PhotoButton" unique_id=1343390627]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 25
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Control/ViewMenu/CameraMenu/Photo/PhotoButton/MarginContainer" unique_id=1502750160]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Polaroid" type="TextureRect" parent="Control/ViewMenu/CameraMenu/Photo/PhotoButton/MarginContainer" unique_id=1947667308]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="TakePhoto" type="Button" parent="Control/ViewMenu/CameraMenu" unique_id=1701223741]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 108.0
+grow_vertical = 0
+text = "Tirar foto"
+
+[node name="CameraButton" type="Button" parent="Control/ViewMenu" unique_id=1913702410]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -59.0
+offset_top = -45.0
+grow_horizontal = 0
+grow_vertical = 0
+icon = ExtResource("5_rxtmq")
+icon_alignment = 1
+expand_icon = true
+
+[node name="FingerPrintMenu" type="Control" parent="Control" unique_id=499168583]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 529.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-431, -79)
+script = SubResource("GDScript_5ckym")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/FingerPrintMenu" unique_id=1855920293]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/FingerPrintMenu/VBoxContainer2" unique_id=318471886]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Digitais 
+Encontradas"
+
+[node name="PhotoList" type="VBoxContainer" parent="Control/FingerPrintMenu/VBoxContainer2" unique_id=985176618]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FullScreenMenu" type="Control" parent="Control" unique_id=395802470]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_rxtmq")
+
+[node name="MainPhoto" type="TextureRect" parent="Control/FullScreenMenu" unique_id=662100618]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="Exit" type="Button" parent="Control/FullScreenMenu" unique_id=79266520]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.25
+offset_right = 38.25
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Sair da tela cheia"
+
+[node name="CameraFlash" type="ColorRect" parent="." unique_id=855464966]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+mouse_behavior_recursive = 1
+color = Color(1, 1, 1, 0)
+
+[connection signal="took_photo_in" from="Control/ViewMenu" to="." method="_on_view_menu_took_photo_in"]
+[connection signal="took_photo_out" from="Control/ViewMenu" to="." method="_on_view_menu_took_photo_out"]
+[connection signal="pressed" from="Control/ViewMenu/CameraMenu/Photo/PhotoButton" to="." method="_on_photo_button_pressed"]
+[connection signal="pressed" from="Control/ViewMenu/CameraButton" to="." method="_on_camera_button_pressed"]
+[connection signal="pressed" from="Control/FullScreenMenu/Exit" to="Control/FullScreenMenu" method="_on_exit_pressed"]

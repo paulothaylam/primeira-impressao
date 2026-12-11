@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b4vscf4nm2e2x"]
+
+[ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_8ivux"]
+[ext_resource type="PackedScene" uid="uid://456hgr6r7u2d" path="res://assets/resource/models/items/faca/faca.glb" id="2_spnf6"]
+[ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_fvkt5"]
+
+[node name="Knife" type="Node3D" unique_id=197966633]
+script = ExtResource("1_8ivux")
+
+[node name="Model" type="Node3D" parent="." unique_id=1933716315]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+
+[node name="faca" parent="Model" unique_id=1329141732 instance=ExtResource("2_spnf6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.136696, 3.3158288)
+
+[node name="Cozi" parent="." unique_id=368097827 instance=ExtResource("3_fvkt5")]
+transform = Transform3D(1, 0, 0, 0, -0.101056315, 0.99488074, 0, -0.99488074, -0.101056315, -0.13720053, 0, -0.03470123)
+finger_owner = 8
+
+[node name="Edga" parent="." unique_id=2116984282 instance=ExtResource("3_fvkt5")]
+transform = Transform3D(1.434, 0, 0, 0, -0.14491476, 1.426659, 0, -1.426659, -0.14491476, -0.27409777, 1.2242435, 0.01860544)
+finger_owner = 9

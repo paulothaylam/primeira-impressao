@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://7l4gd5d6n4fc"]
+
+[ext_resource type="Texture2D" uid="uid://c3xiahh3niepk" path="res://assets/images/tilemap/actors/waitress/waitress.png" id="1_fan7q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_el83h"]
+atlas = ExtResource("1_fan7q")
+region = Rect2(0, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b77fb"]
+atlas = ExtResource("1_fan7q")
+region = Rect2(80, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkx3g"]
+atlas = ExtResource("1_fan7q")
+region = Rect2(160, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa6m0"]
+atlas = ExtResource("1_fan7q")
+region = Rect2(240, 0, 80, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ckym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_el83h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b77fb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkx3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sa6m0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bargirl" type="Node2D" unique_id=1895883273]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=641262789]
+sprite_frames = SubResource("SpriteFrames_5ckym")
+autoplay = "default"
+frame_progress = 0.9043885

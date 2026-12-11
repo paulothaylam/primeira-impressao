@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b023e4365jha3"]
+
+[ext_resource type="Script" uid="uid://ko0idupaoukp" path="res://src/components/portrair/auto_portrair.gd" id="1_2pu47"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5ckym"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Control" type="Control" unique_id=1891770957]
+custom_minimum_size = Vector2(9.084, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 166.0
+offset_bottom = 95.0
+script = ExtResource("1_2pu47")
+character = 2
+
+[node name="Control" type="Control" parent="." unique_id=81841028]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1508236257]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_5ckym")
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1939427618]
+unique_name_in_owner = true
+transparent_bg = true
+size = Vector2i(41, 62)

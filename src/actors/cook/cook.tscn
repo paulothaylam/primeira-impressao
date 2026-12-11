@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://38u3wfforrbw"]
+
+[ext_resource type="Texture2D" uid="uid://cddod8y13t8x2" path="res://assets/images/tilemap/actors/cook/cheff.png" id="1_v1djw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2irn"]
+atlas = ExtResource("1_v1djw")
+region = Rect2(0, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6gu5"]
+atlas = ExtResource("1_v1djw")
+region = Rect2(80, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1sxt"]
+atlas = ExtResource("1_v1djw")
+region = Rect2(160, 0, 80, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rmb0"]
+atlas = ExtResource("1_v1djw")
+region = Rect2(240, 0, 80, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ckym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2irn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6gu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1sxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rmb0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Cook" type="Node2D" unique_id=774223920]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050860797]
+sprite_frames = SubResource("SpriteFrames_5ckym")
+autoplay = "default"

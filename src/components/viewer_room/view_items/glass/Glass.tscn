@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://co5h80ce06576"]
+
+[ext_resource type="Script" uid="uid://bqfgqyr31uyjx" path="res://src/components/viewer_room/view_items/view_model.gd" id="1_6jgor"]
+[ext_resource type="PackedScene" uid="uid://w5d1o0sy5eef" path="res://assets/resource/models/items/copo/copo.glb" id="2_t65ud"]
+[ext_resource type="PackedScene" uid="uid://b7vwnqstpsy30" path="res://src/components/viewer_room/fingerprint/fingerprint.tscn" id="3_t31nm"]
+
+[node name="Glass" type="Node3D" unique_id=666769123]
+script = ExtResource("1_6jgor")
+metadata/_custom_type_script = "uid://bqfgqyr31uyjx"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1411007499]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+
+[node name="copo" parent="Node3D" unique_id=469575261 instance=ExtResource("2_t65ud")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2692962, -0.9899818, -0.048516564)
+
+[node name="Empre" parent="." unique_id=368097827 instance=ExtResource("3_t31nm")]
+transform = Transform3D(1, 0, 0, 0, 0.2215484, -0.9751494, 0, 0.9751494, 0.2215484, -0.22628465, 0.050776105, -0.2278639)
+finger_owner = 3
+
+[node name="Irmao" parent="." unique_id=876329303 instance=ExtResource("3_t31nm")]
+transform = Transform3D(1, 0, 0, 0, 0.2215484, -0.9751494, 0, 0.9751494, 0.2215484, -0.22628465, 0.050776105, 0.10086839)
+finger_owner = 7
+
+[node name="Garco" parent="." unique_id=1131381987 instance=ExtResource("3_t31nm")]
+transform = Transform3D(1, 0, 0, 0, 0.2215484, -0.9751494, 0, 0.9751494, 0.2215484, 0.06863594, 0.22382772, 0.25202197)
+finger_owner = 2
+
+[node name="Edgar" parent="." unique_id=1483813144 instance=ExtResource("3_t31nm")]
+transform = Transform3D(1, 0, 0, 0, 0.2215484, -0.9751494, 0, 0.9751494, 0.2215484, -0.10411921, 0.4156726, 0.2568383)
+finger_owner = 9

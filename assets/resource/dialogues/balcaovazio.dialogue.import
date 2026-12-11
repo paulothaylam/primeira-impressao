@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bmcbs0d0jab8p"
+path="res://.godot/imported/balcaovazio.dialogue-c274222aebc0ac5528eaeca2ea6e20da.tres"
+
+[deps]
+
+source_file="res://assets/resource/dialogues/balcaovazio.dialogue"
+dest_files=["res://.godot/imported/balcaovazio.dialogue-c274222aebc0ac5528eaeca2ea6e20da.tres"]
+
+[params]
+
+defaults=true
